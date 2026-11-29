@@ -27,7 +27,7 @@
    "liq": {
     "vol24": 2912060000.0,
     "spread": 0.00577051,
-    "depth5": 2018790000.0,
+    "depth5": 2482230000.0,
     "bid": 17329.0,
     "ask": 17330.0,
     "sepi": false,
@@ -74,10 +74,10 @@
    "sepi": false,
    "liq": {
     "vol24": 1598830000.0,
-    "spread": 0.289885,
-    "depth5": 1190690000.0,
+    "spread": 0.294714,
+    "depth5": 1189830000.0,
     "bid": 1156370.0,
-    "ask": 1159720.0,
+    "ask": 1159780.0,
     "sepi": false,
     "alasan": ""
    }
@@ -98,9 +98,9 @@
    "sepi": false,
    "liq": {
     "vol24": 2740940000.0,
-    "spread": 0.189949,
-    "depth5": 1892020000.0,
-    "bid": 0.062589,
+    "spread": 0.18196,
+    "depth5": 1894570000.0,
+    "bid": 0.062594,
     "ask": 0.062708,
     "sepi": false,
     "alasan": ""
@@ -121,9 +121,9 @@
    "bounce_low": 1211000,
    "sepi": false,
    "liq": {
-    "vol24": 2226340000.0,
+    "vol24": 2225870000.0,
     "spread": 7.68447e-05,
-    "depth5": 1624530000.0,
+    "depth5": 1379790000.0,
     "bid": 1301330.0,
     "ask": 1301330.0,
     "sepi": false,
@@ -146,12 +146,12 @@
    "sepi": true,
    "liq": {
     "vol24": 470245000.0,
-    "spread": 4.96209,
-    "depth5": 17321600.0,
-    "bid": 201952.0,
-    "ask": 212228.0,
+    "spread": 4.95234,
+    "depth5": 17170900.0,
+    "bid": 201966.0,
+    "ask": 212222.0,
     "sepi": true,
-    "alasan": "volume 24j Rp470.244.712, spread 5.0%, order beli (5%) cuma Rp17.321.554"
+    "alasan": "volume 24j Rp470.244.712, spread 5.0%, order beli (5%) cuma Rp17.170.921"
    }
   },
   "PIEVERSEIDR": {
@@ -170,9 +170,9 @@
    "sepi": false,
    "liq": {
     "vol24": 1314260000.0,
-    "spread": 0.25866,
-    "depth5": 154840000.0,
-    "bid": 71816.0,
+    "spread": 0.239168,
+    "depth5": 97151900.0,
+    "bid": 71830.0,
     "ask": 72002.0,
     "sepi": false,
     "alasan": ""
