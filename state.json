@@ -13,7 +13,7 @@
   "XRPIDR": {
    "cash": 200000.0,
    "posisi": null,
-   "last_ts": 1796027400,
+   "last_ts": 1796028300,
    "R": 5.14,
    "lampu_now": "merah",
    "chg24": 1.9,
@@ -25,11 +25,11 @@
    "R_asli": 5.14,
    "sepi": false,
    "liq": {
-    "vol24": 3631110000.0,
-    "spread": 0.0460379,
-    "depth5": 1456700000.0,
-    "bid": 17373.0,
-    "ask": 17381.0,
+    "vol24": 3631260000.0,
+    "spread": 0.00575622,
+    "depth5": 1403240000.0,
+    "bid": 17372.0,
+    "ask": 17373.0,
     "sepi": false,
     "alasan": ""
    }
@@ -37,22 +37,22 @@
   "UAIIDR": {
    "cash": 200000.0,
    "posisi": null,
-   "last_ts": 1796027400,
+   "last_ts": 1796028300,
    "R": 11.81,
    "dilewati_merah": 10,
    "last_red_ts": 1795967100,
    "lampu_now": "merah",
-   "chg24": 8.6,
+   "chg24": 10.2,
    "last_warn_ts": 1795947300,
    "last_bounce_ts": 1795955400,
    "bounce_low": 460,
    "R_asli": 11.81,
    "sepi": false,
    "liq": {
-    "vol24": 2139920000.0,
-    "spread": 0.775194,
-    "depth5": 106299000.0,
-    "bid": 514.0,
+    "vol24": 2138060000.0,
+    "spread": 0.193237,
+    "depth5": 95619100.0,
+    "bid": 517.0,
     "ask": 518.0,
     "sepi": false,
     "alasan": ""
@@ -61,10 +61,10 @@
   "HYPEIDR": {
    "cash": 200000.0,
    "posisi": null,
-   "last_ts": 1796027400,
+   "last_ts": 1796028300,
    "R": 8.14,
    "lampu_now": "merah",
-   "chg24": 6.0,
+   "chg24": 6.3,
    "last_warn_ts": 1795612500,
    "dilewati_merah": 14,
    "last_red_ts": 1795625100,
@@ -73,11 +73,11 @@
    "R_asli": 8.14,
    "sepi": false,
    "liq": {
-    "vol24": 6392120000.0,
-    "spread": 0.199095,
-    "depth5": 588059000.0,
-    "bid": 1222320.0,
-    "ask": 1224750.0,
+    "vol24": 6412570000.0,
+    "spread": 0.121447,
+    "depth5": 961653000.0,
+    "bid": 1224480.0,
+    "ask": 1225970.0,
     "sepi": false,
     "alasan": ""
    }
@@ -85,10 +85,10 @@
   "PEPEIDR": {
    "cash": 200000.0,
    "posisi": null,
-   "last_ts": 1796027400,
+   "last_ts": 1796028300,
    "R": 7.98,
    "lampu_now": "merah",
-   "chg24": 5.0,
+   "chg24": 4.8,
    "R_asli": 7.98,
    "last_warn_ts": 1795525200,
    "dilewati_merah": 15,
@@ -97,11 +97,11 @@
    "bounce_low": null,
    "sepi": false,
    "liq": {
-    "vol24": 3419540000.0,
-    "spread": 0.0154095,
-    "depth5": 1341370000.0,
-    "bid": 0.06489,
-    "ask": 0.0649,
+    "vol24": 3435720000.0,
+    "spread": 0.356859,
+    "depth5": 1161410000.0,
+    "bid": 0.064616,
+    "ask": 0.064847,
     "sepi": false,
     "alasan": ""
    }
@@ -109,10 +109,10 @@
   "SOLIDR": {
    "cash": 200000.0,
    "posisi": null,
-   "last_ts": 1796027400,
+   "last_ts": 1796028300,
    "R": 5.7,
    "lampu_now": "merah",
-   "chg24": 2.0,
+   "chg24": 2.5,
    "R_asli": 5.7,
    "last_warn_ts": 1795617000,
    "dilewati_merah": 11,
@@ -121,11 +121,11 @@
    "bounce_low": 1211000,
    "sepi": false,
    "liq": {
-    "vol24": 4921510000.0,
-    "spread": 0.0155981,
-    "depth5": 843550000.0,
-    "bid": 1320570.0,
-    "ask": 1320780.0,
+    "vol24": 4971270000.0,
+    "spread": 0.122667,
+    "depth5": 817093000.0,
+    "bid": 1320660.0,
+    "ask": 1322280.0,
     "sepi": false,
     "alasan": ""
    }
@@ -133,7 +133,7 @@
   "ANOAIDR": {
    "cash": 200000.0,
    "posisi": null,
-   "last_ts": 1796027400,
+   "last_ts": 1796028300,
    "R": 10.12,
    "R_asli": 10.12,
    "lampu_now": "merah",
@@ -145,23 +145,23 @@
    "last_warn_ts": 1795391100,
    "sepi": true,
    "liq": {
-    "vol24": 432161000.0,
-    "spread": 0.261306,
-    "depth5": 941756.0,
-    "bid": 209442.0,
-    "ask": 209990.0,
+    "vol24": 428574000.0,
+    "spread": 0.1816,
+    "depth5": 1044110.0,
+    "bid": 209611.0,
+    "ask": 209992.0,
     "sepi": true,
-    "alasan": "volume 24j Rp432.161.106, order beli (5%) cuma Rp941.756"
+    "alasan": "volume 24j Rp428.574.249, order beli (5%) cuma Rp1.044.112"
    }
   },
   "PIEVERSEIDR": {
    "cash": 200000.0,
    "posisi": null,
-   "last_ts": 1796027400,
+   "last_ts": 1796028300,
    "R": 25.0,
    "R_asli": 25.29,
    "lampu_now": "merah",
-   "chg24": 0.1,
+   "chg24": 7.0,
    "dilewati_merah": 6,
    "last_red_ts": 1795561200,
    "last_bounce_ts": 0,
@@ -169,11 +169,11 @@
    "last_warn_ts": 1795507200,
    "sepi": false,
    "liq": {
-    "vol24": 1476260000.0,
-    "spread": 0.277887,
-    "depth5": 97101100.0,
-    "bid": 72231.0,
-    "ask": 72432.0,
+    "vol24": 1479130000.0,
+    "spread": 0.494674,
+    "depth5": 106114000.0,
+    "bid": 75015.0,
+    "ask": 75387.0,
     "sepi": false,
     "alasan": ""
    }
@@ -181,7 +181,7 @@
  },
  "riwayat": [],
  "ringkasan_terakhir": "2026-11-29",
- "terakhir_cek": "30/11/2026 15:46 WIB",
+ "terakhir_cek": "30/11/2026 16:01 WIB",
  "dip_hold": {
   "XRPIDR": {
    "cash": 0.0,
