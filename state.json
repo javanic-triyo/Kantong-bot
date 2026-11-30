@@ -25,9 +25,9 @@
    "R_asli": 5.14,
    "sepi": false,
    "liq": {
-    "vol24": 3441040000.0,
+    "vol24": 3439960000.0,
     "spread": 0.0576868,
-    "depth5": 3863940000.0,
+    "depth5": 3643470000.0,
     "bid": 17330.0,
     "ask": 17340.0,
     "sepi": false,
@@ -73,11 +73,11 @@
    "R_asli": 8.14,
    "sepi": false,
    "liq": {
-    "vol24": 6276600000.0,
-    "spread": 8.26105e-05,
-    "depth5": 875769000.0,
+    "vol24": 6277760000.0,
+    "spread": 0.0136298,
+    "depth5": 863962000.0,
     "bid": 1210500.0,
-    "ask": 1210500.0,
+    "ask": 1210660.0,
     "sepi": false,
     "alasan": ""
    }
@@ -98,10 +98,10 @@
    "sepi": false,
    "liq": {
     "vol24": 3390520000.0,
-    "spread": 0.25486,
-    "depth5": 1675970000.0,
-    "bid": 0.064267,
-    "ask": 0.064431,
+    "spread": 0.288914,
+    "depth5": 1683920000.0,
+    "bid": 0.064286,
+    "ask": 0.064472,
     "sepi": false,
     "alasan": ""
    }
@@ -121,11 +121,11 @@
    "bounce_low": 1211000,
    "sepi": false,
    "liq": {
-    "vol24": 5068480000.0,
-    "spread": 0.0580383,
-    "depth5": 1584690000.0,
+    "vol24": 5069380000.0,
+    "spread": 0.0781615,
+    "depth5": 1589870000.0,
     "bid": 1315990.0,
-    "ask": 1316750.0,
+    "ask": 1317020.0,
     "sepi": false,
     "alasan": ""
    }
@@ -145,13 +145,13 @@
    "last_warn_ts": 1795391100,
    "sepi": true,
    "liq": {
-    "vol24": 414943000.0,
-    "spread": 0.820575,
+    "vol24": 414309000.0,
+    "spread": 0.815166,
     "depth5": 3688040.0,
     "bid": 201710.0,
-    "ask": 203372.0,
+    "ask": 203361.0,
     "sepi": true,
-    "alasan": "volume 24j Rp414.943.283, order beli (5%) cuma Rp3.688.042"
+    "alasan": "volume 24j Rp414.309.437, order beli (5%) cuma Rp3.688.042"
    }
   },
   "PIEVERSEIDR": {
@@ -170,12 +170,12 @@
    "sepi": true,
    "liq": {
     "vol24": 2055150000.0,
-    "spread": 2.15252,
-    "depth5": 185909000.0,
-    "bid": 66500.0,
-    "ask": 67947.0,
+    "spread": 2.04793,
+    "depth5": 138093000.0,
+    "bid": 66550.0,
+    "ask": 67927.0,
     "sepi": true,
-    "alasan": "spread 2.2%"
+    "alasan": "spread 2.0%"
    }
   }
  },
