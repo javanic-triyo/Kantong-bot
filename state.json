@@ -25,9 +25,9 @@
    "R_asli": 4.67,
    "sepi": false,
    "liq": {
-    "vol24": 12904400000.0,
+    "vol24": 12904800000.0,
     "spread": 0.00566813,
-    "depth5": 2606620000.0,
+    "depth5": 2585870000.0,
     "bid": 17642.0,
     "ask": 17643.0,
     "sepi": false,
@@ -52,12 +52,12 @@
    "sepi": true,
    "liq": {
     "vol24": 1882680000.0,
-    "spread": 0.364964,
-    "depth5": 47702100.0,
+    "spread": 0.728597,
+    "depth5": 50714500.0,
     "bid": 547.0,
-    "ask": 549.0,
+    "ask": 551.0,
     "sepi": true,
-    "alasan": "order beli (5%) cuma Rp47.702.137",
+    "alasan": "",
     "pulih": false
    },
    "sepi_hit": 0
@@ -78,10 +78,10 @@
    "sepi": false,
    "liq": {
     "vol24": 8219320000.0,
-    "spread": 0.292599,
-    "depth5": 573111000.0,
-    "bid": 1265070.0,
-    "ask": 1268770.0,
+    "spread": 0.271984,
+    "depth5": 822384000.0,
+    "bid": 1264900.0,
+    "ask": 1268340.0,
     "sepi": false,
     "alasan": "",
     "pulih": true
@@ -112,9 +112,9 @@
    "sepi": false,
    "liq": {
     "vol24": 6234640000.0,
-    "spread": 0.176447,
-    "depth5": 1382850000.0,
-    "bid": 0.065118,
+    "spread": 0.133457,
+    "depth5": 1382280000.0,
+    "bid": 0.065146,
     "ask": 0.065233,
     "sepi": false,
     "alasan": "",
@@ -139,9 +139,9 @@
    "sepi": false,
    "liq": {
     "vol24": 7668990000.0,
-    "spread": 0.126232,
-    "depth5": 1985570000.0,
-    "bid": 1355380.0,
+    "spread": 0.0336807,
+    "depth5": 1994170000.0,
+    "bid": 1356630.0,
     "ask": 1357090.0,
     "sepi": false,
     "alasan": "",
@@ -164,13 +164,13 @@
    "last_warn_ts": 1795391100,
    "sepi": true,
    "liq": {
-    "vol24": 404380000.0,
-    "spread": 5.16971,
-    "depth5": 6953060.0,
+    "vol24": 404665000.0,
+    "spread": 5.15911,
+    "depth5": 6919390.0,
     "bid": 197027.0,
-    "ask": 207483.0,
+    "ask": 207461.0,
     "sepi": true,
-    "alasan": "volume 24j Rp404.379.630, spread 5.2%, order beli (5%) cuma Rp6.953.060",
+    "alasan": "volume 24j Rp404.665.360, spread 5.2%, order beli (5%) cuma Rp6.919.386",
     "pulih": false
    },
    "sepi_hit": 0
@@ -198,11 +198,11 @@
    "last_warn_ts": 1796138100,
    "sepi": false,
    "liq": {
-    "vol24": 4176590000.0,
-    "spread": 0.950895,
-    "depth5": 117914000.0,
-    "bid": 54530.0,
-    "ask": 55051.0,
+    "vol24": 4176410000.0,
+    "spread": 0.895961,
+    "depth5": 156945000.0,
+    "bid": 54556.0,
+    "ask": 55047.0,
     "sepi": false,
     "alasan": "",
     "pulih": true
@@ -213,7 +213,7 @@
  },
  "riwayat": [],
  "ringkasan_terakhir": "2026-12-01",
- "terakhir_cek": "02/12/2026 03:46 WIB",
+ "terakhir_cek": "02/12/2026 03:47 WIB",
  "dip_hold": {
   "XRPIDR": {
    "cash": 0.0,
