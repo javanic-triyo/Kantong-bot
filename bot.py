@@ -91,6 +91,11 @@ def likuiditas(coins):
             alasan.append(f"order beli (5%) cuma {rp(info['depth5'])}")
         info["sepi"] = bool(alasan)
         info["alasan"] = ", ".join(alasan)
+        # syarat "ramai lagi" dibuat lebih ketat supaya status tidak bolak-balik di sekitar batas
+        info["pulih"] = (not alasan
+                         and (info["vol24"] is None or info["vol24"] >= 1.2 * L.get("vol24_min", 5e8))
+                         and (info["spread"] is None or info["spread"] <= 0.75 * L.get("spread_maks", 2.0))
+                         and (info["depth5"] is None or info["depth5"] >= 1.3 * L.get("depth5_min", 5e7)))
         out[sym] = info
     return out
 
@@ -467,8 +472,16 @@ def main():
         if kk is None or info["spread"] is None and info["vol24"] is None:
             continue
         sebelum = bool(kk.get("sepi"))
-        if sebelum != info["sepi"]:
-            if info["sepi"]:
+        if sebelum:
+            baru = not info["pulih"]                                   # tetap sepi sampai benar-benar pulih
+        else:
+            kk["sepi_hit"] = kk.get("sepi_hit", 0) + 1 if info["sepi"] else 0
+            baru = kk["sepi_hit"] >= 2                                 # harus sepi 2x cek berturut-turut
+        if baru:
+            kk["sepi_hit"] = 0
+        info["sepi"] = baru
+        if sebelum != baru:
+            if baru:
                 notify(f"KOIN SEPI - {name(s)}",
                        f"{name(s)} sekarang sepi: {info['alasan']}.\nHarga bisa 'dibanting' oleh satu transaksi kecil. "
                        "Bot utama berhenti beli koin ini sampai ramai lagi. Kalau trading manual, pakai limit order.",
