@@ -26,10 +26,10 @@
    "sepi": false,
    "liq": {
     "vol24": 6946910000.0,
-    "spread": 0.114587,
-    "depth5": 3862570000.0,
+    "spread": 0.148937,
+    "depth5": 2721820000.0,
     "bid": 17444.0,
-    "ask": 17464.0,
+    "ask": 17470.0,
     "sepi": false,
     "alasan": "",
     "pulih": true
@@ -51,7 +51,7 @@
    "R_asli": 12.61,
    "sepi": false,
    "liq": {
-    "vol24": 1480710000.0,
+    "vol24": 1478600000.0,
     "spread": 0.542986,
     "depth5": 103697000.0,
     "bid": 551.0,
@@ -86,10 +86,10 @@
    "sepi": false,
    "liq": {
     "vol24": 5250760000.0,
-    "spread": 0.164891,
-    "depth5": 1000470000.0,
-    "bid": 1239800.0,
-    "ask": 1241840.0,
+    "spread": 0.234737,
+    "depth5": 962535000.0,
+    "bid": 1239510.0,
+    "ask": 1242420.0,
     "sepi": false,
     "alasan": "",
     "pulih": true
@@ -121,9 +121,9 @@
    "sepi": false,
    "liq": {
     "vol24": 3355980000.0,
-    "spread": 0.0516905,
-    "depth5": 1901760000.0,
-    "bid": 0.063825,
+    "spread": 0.0908678,
+    "depth5": 1896200000.0,
+    "bid": 0.0638,
     "ask": 0.063858,
     "sepi": false,
     "alasan": "",
@@ -147,11 +147,11 @@
    "bounce_low": 1211000,
    "sepi": false,
    "liq": {
-    "vol24": 3064120000.0,
-    "spread": 0.0760306,
-    "depth5": 2100510000.0,
-    "bid": 1339740.0,
-    "ask": 1340760.0,
+    "vol24": 3063470000.0,
+    "spread": 0.128248,
+    "depth5": 2094260000.0,
+    "bid": 1339510.0,
+    "ask": 1341230.0,
     "sepi": false,
     "alasan": "",
     "pulih": true
@@ -175,11 +175,11 @@
    "liq": {
     "vol24": 509526000.0,
     "spread": 0.0599677,
-    "depth5": 5626940.0,
+    "depth5": 5627190.0,
     "bid": 203382.0,
     "ask": 203504.0,
     "sepi": true,
-    "alasan": "order beli (5%) cuma Rp5.626.941",
+    "alasan": "order beli (5%) cuma Rp5.627.195",
     "pulih": false
    },
    "sepi_hit": 0
@@ -207,11 +207,11 @@
    "last_warn_ts": 1796138100,
    "sepi": false,
    "liq": {
-    "vol24": 4212380000.0,
-    "spread": 0.333023,
-    "depth5": 82879200.0,
-    "bid": 59956.0,
-    "ask": 60156.0,
+    "vol24": 4212870000.0,
+    "spread": 0.362758,
+    "depth5": 90719300.0,
+    "bid": 59711.0,
+    "ask": 59928.0,
     "sepi": false,
     "alasan": "",
     "pulih": true
