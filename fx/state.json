@@ -2,33 +2,33 @@
  "mulai": "13/11/2026 09:09 WIB",
  "pair": {
   "EURUSD": {
-   "last_ts": 1796253300,
+   "last_ts": 1796254200,
    "R": 0.496,
    "lampu_now": "merah",
-   "chg24": -0.21,
-   "px": 1.0842459201812744,
+   "chg24": -0.16,
+   "px": 1.084481120109558,
    "R_pip": 54,
    "asia": null,
    "breakout_tgl": "2026-12-01",
    "trend_last_exit": 1796137200
   },
   "GBPUSD": {
-   "last_ts": 1796253300,
+   "last_ts": 1796254200,
    "R": 0.49,
    "lampu_now": "merah",
-   "chg24": -0.04,
-   "px": 1.3014732599258423,
+   "chg24": -0.0,
+   "px": 1.301676630973816,
    "R_pip": 64,
    "asia": null,
    "breakout_tgl": "2026-12-01",
    "trend_last_exit": 1796229900
   },
   "USDJPY": {
-   "last_ts": 1796253300,
+   "last_ts": 1796254200,
    "R": 0.557,
    "lampu_now": "hijau",
-   "chg24": 0.03,
-   "px": 160.7449951171875,
+   "chg24": -0.04,
+   "px": 160.64199829101562,
    "R_pip": 90,
    "asia": null,
    "trend_last_exit": 1796019300,
@@ -680,7 +680,7 @@
    ]
   }
  },
- "terakhir_cek": "03/12/2026 06:32 WIB",
+ "terakhir_cek": "03/12/2026 06:47 WIB",
  "histori": [
   {
    "t": 1794535798,
