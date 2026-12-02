@@ -27,7 +27,7 @@
    "liq": {
     "vol24": 6302300000.0,
     "spread": 0.00580636,
-    "depth5": 4405620000.0,
+    "depth5": 2115380000.0,
     "bid": 17222.0,
     "ask": 17223.0,
     "sepi": false,
@@ -53,11 +53,11 @@
    "liq": {
     "vol24": 880054000.0,
     "spread": 0.373134,
-    "depth5": 30482700.0,
+    "depth5": 35125800.0,
     "bid": 535.0,
     "ask": 537.0,
     "sepi": true,
-    "alasan": "order beli (5%) cuma Rp30.482.712",
+    "alasan": "order beli (5%) cuma Rp35.125.838",
     "pulih": false
    },
    "sepi_hit": 0
@@ -85,11 +85,11 @@
    "R_asli": 8.62,
    "sepi": false,
    "liq": {
-    "vol24": 3209950000.0,
-    "spread": 0.0947014,
-    "depth5": 1428610000.0,
-    "bid": 1217990.0,
-    "ask": 1219140.0,
+    "vol24": 3210090000.0,
+    "spread": 0.0860184,
+    "depth5": 1349270000.0,
+    "bid": 1217820.0,
+    "ask": 1218870.0,
     "sepi": false,
     "alasan": "",
     "pulih": true
@@ -121,9 +121,9 @@
    "sepi": false,
    "liq": {
     "vol24": 2794990000.0,
-    "spread": 0.048887,
-    "depth5": 1281500000.0,
-    "bid": 0.063396,
+    "spread": 0.160944,
+    "depth5": 1371440000.0,
+    "bid": 0.063325,
     "ask": 0.063427,
     "sepi": false,
     "alasan": "",
@@ -148,10 +148,10 @@
    "sepi": false,
    "liq": {
     "vol24": 2693830000.0,
-    "spread": 0.000150829,
-    "depth5": 2135800000.0,
+    "spread": 0.0068625,
+    "depth5": 1841070000.0,
     "bid": 1326000.0,
-    "ask": 1326000.0,
+    "ask": 1326090.0,
     "sepi": false,
     "alasan": "",
     "pulih": true
@@ -174,12 +174,12 @@
    "sepi": true,
    "liq": {
     "vol24": 297878000.0,
-    "spread": 3.10002,
-    "depth5": 23130700.0,
+    "spread": 3.09754,
+    "depth5": 22968800.0,
     "bid": 195438.0,
-    "ask": 201592.0,
+    "ask": 201587.0,
     "sepi": true,
-    "alasan": "volume 24j Rp297.877.638, spread 3.1%, order beli (5%) cuma Rp23.130.677",
+    "alasan": "volume 24j Rp297.877.638, spread 3.1%, order beli (5%) cuma Rp22.968.786",
     "pulih": false
    },
    "sepi_hit": 0
@@ -199,14 +199,14 @@
    "last_warn_ts": 1796138100,
    "sepi": false,
    "liq": {
-    "vol24": 7198440000.0,
-    "spread": 0.651089,
-    "depth5": 52713100.0,
-    "bid": 55112.0,
-    "ask": 55472.0,
+    "vol24": 7199330000.0,
+    "spread": 0.388272,
+    "depth5": 93206600.0,
+    "bid": 55266.0,
+    "ask": 55481.0,
     "sepi": false,
     "alasan": "",
-    "pulih": false
+    "pulih": true
    },
    "sepi_hit": 0,
    "last_sig_ts": 1796107500
