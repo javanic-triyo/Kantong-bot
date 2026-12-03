@@ -25,11 +25,11 @@
    "R_asli": 4.74,
    "sepi": false,
    "liq": {
-    "vol24": 31257900000.0,
-    "spread": 0.0558954,
-    "depth5": 1543110000.0,
-    "bid": 16097.0,
-    "ask": 16106.0,
+    "vol24": 31258000000.0,
+    "spread": 0.136714,
+    "depth5": 3598340000.0,
+    "bid": 16081.0,
+    "ask": 16103.0,
     "sepi": false,
     "alasan": "",
     "pulih": true
@@ -52,10 +52,10 @@
    "sepi": false,
    "liq": {
     "vol24": 1071400000.0,
-    "spread": 0.623053,
-    "depth5": 98396800.0,
-    "bid": 480.0,
-    "ask": 483.0,
+    "spread": 0.62435,
+    "depth5": 95720700.0,
+    "bid": 479.0,
+    "ask": 482.0,
     "sepi": false,
     "alasan": "",
     "pulih": true
@@ -77,11 +77,11 @@
    "R_asli": 9.11,
    "sepi": false,
    "liq": {
-    "vol24": 18427000000.0,
-    "spread": 0.293501,
-    "depth5": 899685000.0,
-    "bid": 1216610.0,
-    "ask": 1220180.0,
+    "vol24": 18428700000.0,
+    "spread": 0.208393,
+    "depth5": 840796000.0,
+    "bid": 1213260.0,
+    "ask": 1215800.0,
     "sepi": false,
     "alasan": "",
     "pulih": true
@@ -105,10 +105,10 @@
    "sepi": false,
    "liq": {
     "vol24": 8319460000.0,
-    "spread": 0.403897,
-    "depth5": 1051470000.0,
-    "bid": 0.061772,
-    "ask": 0.062022,
+    "spread": 0.205118,
+    "depth5": 1081330000.0,
+    "bid": 0.061852,
+    "ask": 0.061979,
     "sepi": false,
     "alasan": "",
     "pulih": true
@@ -132,10 +132,10 @@
    "sepi": false,
    "liq": {
     "vol24": 15061000000.0,
-    "spread": 0.144586,
-    "depth5": 946374000.0,
-    "bid": 1297940.0,
-    "ask": 1299820.0,
+    "spread": 0.154549,
+    "depth5": 1409570000.0,
+    "bid": 1296960.0,
+    "ask": 1298970.0,
     "sepi": false,
     "alasan": "",
     "pulih": true
@@ -158,12 +158,12 @@
    "sepi": true,
    "liq": {
     "vol24": 141636000.0,
-    "spread": 3.84343,
-    "depth5": 9622060.0,
-    "bid": 187433.0,
+    "spread": 3.84236,
+    "depth5": 9572170.0,
+    "bid": 187435.0,
     "ask": 194778.0,
     "sepi": true,
-    "alasan": "volume 24j Rp141.636.407, spread 3.8%, order beli (5%) cuma Rp9.622.061",
+    "alasan": "volume 24j Rp141.636.407, spread 3.8%, order beli (5%) cuma Rp9.572.167",
     "pulih": false
    },
    "sepi_hit": 0
@@ -184,10 +184,10 @@
    "sepi": false,
    "liq": {
     "vol24": 3539910000.0,
-    "spread": 0.546403,
-    "depth5": 242593000.0,
-    "bid": 47819.0,
-    "ask": 48081.0,
+    "spread": 0.516321,
+    "depth5": 204938000.0,
+    "bid": 47715.0,
+    "ask": 47962.0,
     "sepi": false,
     "alasan": "",
     "pulih": true
