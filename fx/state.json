@@ -35,10 +35,10 @@
    "breakout_tgl": "2026-12-04"
   },
   "USDIDR": {
-   "last_ts": 1796418900,
+   "last_ts": 1796422500,
    "R": 0.393,
    "lampu_now": "hijau",
-   "chg24": 0.19,
+   "chg24": 0.14,
    "px": 18415.0,
    "R_pip": 72,
    "asia": null
@@ -791,7 +791,7 @@
    "mulai": "04/12/2026 16:17 WIB"
   }
  },
- "terakhir_cek": "05/12/2026 05:32 WIB",
+ "terakhir_cek": "05/12/2026 05:47 WIB",
  "histori": [
   {
    "t": 1794535798,
