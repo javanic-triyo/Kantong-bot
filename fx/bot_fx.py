@@ -17,6 +17,11 @@ Dua kantong dibandingkan, masing-masing modal pura-pura sendiri:
      Cut loss di tengah range Asia, target 2x risiko. Semua posisi ditutup 22:00 WIB.
      Maks 1 trade per pair per hari.
 
+  3. TRAILING TREN (trial mulai 04/12/2026)
+     Masuk sama persis dengan Trend 2 arah. Cut loss awal -0,5R, TANPA target tetap.
+     Setelah untung >= 0,75R, cut loss ikut naik: selalu 0,5R di belakang harga terbaik.
+
+Grup korelasi: EUR/USD & GBP/USD maks 1 posisi searah per kantong.
 Ukuran posisi: risiko 1% modal per trade, lot dihitung dari jarak cut loss.
 Biaya: spread (pip) per pair, lihat config.json.
 Data harga: Yahoo Finance (publik, candle 15 menit). Tidak ada akun broker, tidak ada uang asli.
@@ -34,7 +39,8 @@ WIB = timezone(timedelta(hours=7))
 BAR = 900            # 15 menit
 LONG = 800           # EMA ~8 hari trading
 SLOPE = 96           # bandingkan dengan 1 hari trading sebelumnya
-KANTONG = {"trend": "Trend 2 arah", "breakout": "Breakout London", "manual": "Manual kamu"}
+KANTONG = {"trend": "Trend 2 arah", "breakout": "Breakout London", "manual": "Manual kamu",
+           "trailing": "Trailing tren"}
 
 
 # ---------------------------------------------------------------- data
@@ -192,19 +198,28 @@ def baris_akun_kecil(saldo, units, risk, gain):
 def open_pos(state, kid, pair, arah, px_bid, sl, tp, tstr, alasan):
     kt = state["kantong"][kid]
     entry = px_bid + spread(pair) if arah == "BUY" else px_bid        # buy di harga ask, sell di harga bid
-    if (arah == "BUY" and not (sl < entry < tp)) or (arah == "SELL" and not (tp < entry < sl)):
+    t_ok = tp is None or (tp > entry if arah == "BUY" else tp < entry)
+    if (arah == "BUY" and not (sl < entry and t_ok)) or (arah == "SELL" and not (entry < sl and t_ok)):
         return False
+    for grup in CFG.get("grup_korelasi", []):                          # mis. EUR/USD & GBP/USD: maks 1 searah
+        if pair in grup and any((kt["posisi"].get(q) or {}).get("arah") == arah for q in grup if q != pair):
+            print(f"lewati {kid} {arah} {nama(pair)}: sudah ada posisi searah di grup korelasi {grup}")
+            return False
     lot, units = size(pair, kt["saldo"], entry, sl)
     if lot < 0.01:
         return False
     kt["posisi"][pair] = {"arah": arah, "harga": entry, "sl": sl, "tp": tp, "lot": lot, "units": units,
                           "waktu": tstr, "ts": int(time.time())}
+    if tp is None:
+        kt["posisi"][pair].update({"best": entry, "sl_awal": sl})
     risk = abs(to_usd(pair, (entry - sl) * units, sl))
-    gain = abs(to_usd(pair, (tp - entry) * units, tp))
+    gain = abs(to_usd(pair, (tp - entry) * units, tp)) if tp is not None else 2 * risk
     pips = lambda a, b: abs(a - b) / pip(pair)
+    target_txt = (f"Target: {fmt_px(pair, tp)} ({pips(tp, entry):.0f} pip, +{usd(gain)})" if tp is not None else
+                  f"Target: tidak ada. Cut loss ikut bergeser setelah untung {CFG.get('trail_aktif_kali_R', 0.75):g}R")
     notify(f"FX {arah} - {nama(pair)} · {KANTONG[kid]} (paper)",
            f"Harga {fmt_px(pair, entry)} ({tstr} WIB), {lot:.2f} lot\n"
-           f"Target: {fmt_px(pair, tp)} ({pips(tp, entry):.0f} pip, +{usd(gain)})\n"
+           f"{target_txt}\n"
            f"Cut loss: {fmt_px(pair, sl)} ({pips(sl, entry):.0f} pip, -{usd(risk)})\n{alasan}"
            + baris_akun_kecil(kt["saldo"], units, risk, gain),
            "chart_with_upwards_trend" if arah == "BUY" else "chart_with_downwards_trend", 4)
@@ -221,7 +236,8 @@ def close_pos(state, kid, pair, px, hasil, tstr):
     kt["riwayat"].append({"pair": nama(pair), "arah": p["arah"], "beli": p["harga"], "waktu_buka": p["waktu"],
                           "tutup": px, "hasil": hasil, "lot": p["lot"], "laba": round(laba, 2),
                           "pip": round(gerak / pip(pair), 1), "waktu": tstr})
-    judul = {"TP": "TARGET TERCAPAI", "SL": "CUT LOSS", "TUTUP": "TUTUP 22:00", "MANUAL": "KAMU TUTUP"}[hasil]
+    judul = {"TP": "TARGET TERCAPAI", "SL": "CUT LOSS", "TUTUP": "TUTUP 22:00", "MANUAL": "KAMU TUTUP",
+             "TRAIL": "TRAILING STOP"}[hasil]
     notify(f"FX {judul} - {nama(pair)} · {KANTONG[kid]} (paper)",
            f"{p['arah']} {p['lot']:.2f} lot dari {fmt_px(pair, p['harga'])} -> {fmt_px(pair, px)} ({tstr} WIB)\n"
            f"{'Untung' if laba >= 0 else 'Rugi'} {usd(abs(laba))} ({gerak / pip(pair):+.0f} pip)\n"
@@ -236,16 +252,28 @@ def check_exit(state, kid, pair, t, o, h, l, c, tstr):
     if not p or t < p.get("ts", 0) - BAR:
         return False
     s = spread(pair); sl, tp = p.get("sl"), p.get("tp")
+    jenis = "TRAIL" if p.get("trail_on") else "SL"
     if p["arah"] == "BUY":
         if sl and l <= sl:
-            close_pos(state, kid, pair, min(sl, o), "SL", tstr); return True
+            close_pos(state, kid, pair, min(sl, o), jenis, tstr); return True
         if tp and h >= tp:
             close_pos(state, kid, pair, tp, "TP", tstr); return True
     else:
         if sl and h + s >= sl:
-            close_pos(state, kid, pair, max(sl, o + s), "SL", tstr); return True
+            close_pos(state, kid, pair, max(sl, o + s), jenis, tstr); return True
         if tp and l + s <= tp:
             close_pos(state, kid, pair, tp, "TP", tstr); return True
+    if "best" in p:                                   # trailing: geser cut loss setelah candle ini selesai
+        R_px = abs(p["harga"] - p["sl_awal"]) / CFG["trend_sl_kali_R"]      # 1R dalam harga
+        aktif, jarak = CFG.get("trail_aktif_kali_R", 0.75) * R_px, CFG.get("trail_jarak_kali_R", 0.5) * R_px
+        if p["arah"] == "BUY":
+            p["best"] = max(p["best"], h)
+            if p["best"] - p["harga"] >= aktif:
+                p["sl"] = max(p["sl"], p["harga"], p["best"] - jarak); p["trail_on"] = True
+        else:
+            p["best"] = min(p["best"], l + s)
+            if p["harga"] - p["best"] >= aktif:
+                p["sl"] = min(p["sl"], p["harga"], p["best"] + jarak); p["trail_on"] = True
     return False
 
 
@@ -280,8 +308,8 @@ def process_pair(pair, c, state):
 
         # ---- exit dulu
         for kid in KANTONG:
-            if check_exit(state, kid, pair, T[i], O[i], H[i], L[i], C[i], tstr) and kid == "trend":
-                info["trend_last_exit"] = T[i]
+            if check_exit(state, kid, pair, T[i], O[i], H[i], L[i], C[i], tstr) and kid in ("trend", "trailing"):
+                info[f"{kid}_last_exit"] = T[i]
         bp = state["kantong"]["breakout"]["posisi"].get(pair)
         if bp and (jam >= CFG["tutup_semua_wib"] or tc.date().isoformat() != bp.get("tgl")):
             px = C[i] if bp["arah"] == "BUY" else C[i] + spread(pair)
@@ -291,28 +319,30 @@ def process_pair(pair, c, state):
         naik = C[i] > eL[i] and eL[i] > eL[i - SLOPE]
         turun = C[i] < eL[i] and eL[i] < eL[i - SLOPE]
 
-        # ---- kantong TREND 2 ARAH
-        kt = state["kantong"]["trend"]
-        if not kt["posisi"].get(pair) and T[i] - info.get("trend_last_exit", 0) >= 4 * BAR:
-            hi24 = max(H[max(0, i - 96):i + 1]); lo24 = min(L[max(0, i - 96):i + 1])
-            if naik:
-                dip = (1 - C[i] / hi24) * 100
-                skor = (any(r[j - 1] < 40 <= r[j] for j in range(max(1, i - 3), i + 1))
-                        + (C[i] > e20[i]) + (min(L[i - 7:i + 1]) > min(L[i - 15:i - 7])) + (C[i] > O[i]))
-                if dip >= koreksi and skor >= 3:
-                    e = C[i] + spread(pair)
-                    open_pos(state, "trend", pair, "BUY", C[i], e * (1 - sl_t), e * (1 + tp_t), tstr,
-                                f"Lampu HIJAU (tren naik). Koreksi {dip:.2f}% dari high 24 jam lalu mantul "
-                                f"(skor {skor}/4).")
-            elif turun:
-                naik_pct = (C[i] / lo24 - 1) * 100
-                skor = (any(r[j - 1] > 60 >= r[j] for j in range(max(1, i - 3), i + 1))
-                        + (C[i] < e20[i]) + (max(H[i - 7:i + 1]) < max(H[i - 15:i - 7])) + (C[i] < O[i]))
-                if naik_pct >= koreksi and skor >= 3:
-                    e = C[i]
-                    open_pos(state, "trend", pair, "SELL", C[i], e * (1 + sl_t), e * (1 - tp_t), tstr,
-                                f"Lampu MERAH (tren turun). Naik {naik_pct:.2f}% dari low 24 jam lalu gagal "
-                                f"(skor {skor}/4).")
+        # ---- kantong TREND 2 ARAH + TRAILING TREN (sinyal masuk sama)
+        for kid in ("trend", "trailing"):
+          kt = state["kantong"][kid]
+          tp_k = (lambda e, arah: None) if kid == "trailing" else (lambda e, arah: e * (1 + tp_t) if arah == "BUY" else e * (1 - tp_t))
+          if not kt["posisi"].get(pair) and T[i] - info.get(f"{kid}_last_exit", 0) >= 4 * BAR:
+              hi24 = max(H[max(0, i - 96):i + 1]); lo24 = min(L[max(0, i - 96):i + 1])
+              if naik:
+                  dip = (1 - C[i] / hi24) * 100
+                  skor = (any(r[j - 1] < 40 <= r[j] for j in range(max(1, i - 3), i + 1))
+                          + (C[i] > e20[i]) + (min(L[i - 7:i + 1]) > min(L[i - 15:i - 7])) + (C[i] > O[i]))
+                  if dip >= koreksi and skor >= 3:
+                      e = C[i] + spread(pair)
+                      open_pos(state, kid, pair, "BUY", C[i], e * (1 - sl_t), tp_k(e, "BUY"), tstr,
+                                  f"Lampu HIJAU (tren naik). Koreksi {dip:.2f}% dari high 24 jam lalu mantul "
+                                  f"(skor {skor}/4).")
+              elif turun:
+                  naik_pct = (C[i] / lo24 - 1) * 100
+                  skor = (any(r[j - 1] > 60 >= r[j] for j in range(max(1, i - 3), i + 1))
+                          + (C[i] < e20[i]) + (max(H[i - 7:i + 1]) < max(H[i - 15:i - 7])) + (C[i] < O[i]))
+                  if naik_pct >= koreksi and skor >= 3:
+                      e = C[i]
+                      open_pos(state, kid, pair, "SELL", C[i], e * (1 + sl_t), tp_k(e, "SELL"), tstr,
+                                  f"Lampu MERAH (tren turun). Naik {naik_pct:.2f}% dari low 24 jam lalu gagal "
+                                  f"(skor {skor}/4).")
 
         # ---- kantong BREAKOUT LONDON
         a = asia.get(tc.date())
@@ -398,7 +428,8 @@ def write_dashboard(state, last_px, last_t, now_wib, seri=None, catat_histori=Tr
     out = {"diperbarui": now_wib.strftime("%d/%m/%Y %H:%M WIB"), "mulai": state["mulai"],
            "modal": CFG["modal_usd"], "risiko": CFG["risiko_persen"], "sekarang": eq,
            "akun_kecil": CFG.get("akun_kecil"),
-           "nama_kantong": KANTONG, "histori": hist, "pair": pairs, "posisi": posisi,
+           "nama_kantong": KANTONG, "mulai_kantong": {k: state["kantong"][k].get("mulai") for k in KANTONG},
+           "histori": hist, "pair": pairs, "posisi": posisi,
            "riwayat": riwayat[-60:], "seri": seri, "repo": "javanic-triyo/Kantong-bot", "dec": {nama(p): desimal(p) for p in CFG["pairs"]}, "pasar_tutup": pasar_tutup}
     os.makedirs(os.path.dirname(DATA_FILE), exist_ok=True)
     json.dump(out, open(DATA_FILE, "w"), separators=(",", ":"))
@@ -450,7 +481,9 @@ def main():
                f"Pair: {', '.join(nama(p) for p in data)}. Risiko {CFG['risiko_persen']:g}% per trade.\n"
                "Ini simulasi, tidak ada uang asli.", "robot,dollar", 4)
     for k in KANTONG:                              # kantong baru (mis. manual) ditambahkan ke state lama
-        state["kantong"].setdefault(k, {"saldo": float(CFG["modal_usd"]), "posisi": {}, "riwayat": []})
+        if k not in state["kantong"]:
+            state["kantong"][k] = {"saldo": float(CFG["modal_usd"]), "posisi": {}, "riwayat": [],
+                                   "mulai": now_wib.strftime("%d/%m/%Y %H:%M WIB")}
     last_px = {}; last_t = {}; seri = {}
     for p, c in data.items():
         if p not in state["pair"]:                 # pair baru: mulai dari candle terakhir (tanpa trade masa lalu)

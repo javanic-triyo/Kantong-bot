@@ -5,8 +5,8 @@
     "HYPEIDR",
     "PEPEIDR",
     "SOLIDR",
-    "ANOAIDR",
-    "PIEVERSEIDR"
+    "ETHIDR",
+    "SUIIDR"
   ],
   "btc_symbol": "BTCIDR",
   "modal_per_koin": 200000,
@@ -25,5 +25,7 @@
     "vol24_min": 500000000,
     "spread_maks": 2.0,
     "depth5_min": 50000000
-  }
+  },
+  "risiko_persen_koin": 3.0,
+  "trial_versi": 2
 }

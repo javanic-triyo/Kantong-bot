@@ -315,7 +315,8 @@ function render(d) {
   }
   SERIES = ALL_SERIES.filter(s => s.key !== "manual" || d.sekarang.manual != null);
   document.getElementById("sub").textContent =
-    `Paper trading (uang pura-pura) · diperbarui ${d.diperbarui} · mulai ${d.mulai}`;
+    `Paper trading (uang pura-pura) · diperbarui ${d.diperbarui} · mulai ${d.mulai}`
+    + (d.arsip || []).map(a => ` · Trial ${a.versi} (${a.mulai.slice(0, 5)}–${a.akhir.slice(0, 5)}): utama ${a.utama > 0 ? "+" : ""}${String(a.utama).replace(".", ",")}%, dip & hold ${String(a.dh).replace(".", ",")}%, hold ${String(a.hold).replace(".", ",")}%`).join("");
   // tiles
   const tiles = document.getElementById("tiles"); tiles.textContent = "";
   SERIES.forEach(s => {

@@ -10,6 +10,11 @@
   "trend_sl_kali_R": 0.5,
   "trend_koreksi_kali_R": 0.4,
 
+  "trail_aktif_kali_R": 0.75,
+  "trail_jarak_kali_R": 0.5,
+
+  "grup_korelasi": [["EURUSD", "GBPUSD"]],
+
   "asia_mulai_wib": 7,
   "asia_selesai_wib": 14,
   "breakout_sampai_wib": 19,

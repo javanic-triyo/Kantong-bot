@@ -6,6 +6,8 @@ Rule (hasil backtest terbaik):
   2. Sinyal beli: harga turun >= dip% dari high 24 jam DAN skor bounce >= 3/4
        (RSI naik lewat 30, harga di atas EMA20, higher low, candle hijau)
   3. Jual: target +2R, cut loss -1R  (R = rata-rata range harian koin)
+  4. Ukuran (trial v2, mulai 04/12/2026): rugi di cut loss maks risiko_persen_koin (3%) dari kas koin,
+     lampu kuning = separuhnya.
 
 Tidak memakai API key Indodax. Tidak ada uang asli yang disentuh.
 Notifikasi dikirim lewat ntfy (env NTFY_TOPIC). Tanpa NTFY_TOPIC -> hanya print.
@@ -296,7 +298,7 @@ def process_coin(sym, c, btc_by_ts, k, dh, state, liq=None):
                 k["dilewati_merah"] = k.get("dilewati_merah", 0) + 1
             k["last_red_ts"] = T[i]
         else:
-            size = 1.0 if hijau else 0.5
+            size = min(1.0, CFG.get("risiko_persen_koin", 100) / R) * (1.0 if hijau else 0.5)
             modal = k["cash"] * size
             if modal < 10_000:                                    # minimum order Indodax
                 alasan = "dana bot utama tidak cukup"
@@ -307,9 +309,10 @@ def process_coin(sym, c, btc_by_ts, k, dh, state, liq=None):
                 qty = modal * (1 - FEE) / ent
                 k["posisi"] = {"harga": ent, "qty": qty, "modal": modal, "tp": ent * (1 + tp),
                                "sl": ent * (1 - sl), "waktu": tstr, "lampu": "hijau" if hijau else "kuning"}
-                lampu = "HIJAU, porsi penuh" if hijau else "KUNING, setengah porsi"
+                lampu = "HIJAU" if hijau else "KUNING (risiko separuh)"
                 notify(f"SINYAL BELI - {name(sym)} (paper)",
-                       f"Harga {rp(C[i])} ({tstr} WIB)\nLampu {lampu}: {rp(modal)}\n"
+                       f"Harga {rp(C[i])} ({tstr} WIB)\nLampu {lampu}: {rp(modal)} "
+                       f"({size * 100:.0f}% kas, rugi maks ±{rp(modal * (sl + 2 * FEE))})\n"
                        f"Target jual: {rp(C[i] * (1 + tp))} (+{tp * 100:.1f}%)\n"
                        f"Cut loss: {rp(C[i] * (1 - sl))} (-{sl * 100:.1f}%)\n"
                        f"Turun {turun:.1f}% dari high 24 jam, skor bounce {score}/4"
@@ -328,9 +331,7 @@ def process_coin(sym, c, btc_by_ts, k, dh, state, liq=None):
                    + (dh_txt + "\n" if dh_txt else "")
                    + "Mau ikut? Pakai tombol Beli di dashboard (kantong manual)." + sepi_txt,
                    "white_check_mark", 4 if not merah else 3)
-        elif dh_txt:
-            notify(f"DIP & HOLD: beli {name(sym)} (paper)", f"Harga {rp(C[i])} ({tstr} WIB). {dh_txt}",
-                   "shopping_cart", 3)
+        # (pembelian Dip & Hold tanpa sinyal lain tidak dikirim terpisah; masuk ringkasan harian)
 
     # status lampu saat ini (untuk dashboard)
     j = len(c) - 1
@@ -358,7 +359,8 @@ def manual_value(state, last_px):
     m = state.get("manual")
     if not m:
         return None
-    return m["cash"] + sum(p["qty"] * last_px[s] * (1 - FEE) for s, p in m["koin"].items())
+    return m["cash"] + sum(p["qty"] * last_px.get(s, p.get("harga_terakhir", 0)) * (1 - FEE)
+                           for s, p in m["koin"].items())
 
 
 def write_dashboard(state, last_px, now_wib, catat_histori=True, seri=None):
@@ -393,7 +395,7 @@ def write_dashboard(state, last_px, now_wib, catat_histori=True, seri=None):
     out = {"diperbarui": now_wib.strftime("%d/%m/%Y %H:%M WIB"), "mulai": state["mulai"],
            "dh_mulai": state.get("dip_hold_mulai", state["mulai"]), "modal": modal, "fee": FEE,
            "sekarang": sekarang, "histori": hist, "koin": koin, "riwayat": state["riwayat"][-50:],
-           "dh_beli": dh_beli[-50:], "manual": manual,
+           "dh_beli": dh_beli[-50:], "manual": manual, "arsip": state.get("arsip", []),
            "repo": "javanic-triyo/Kantong-bot"}
     os.makedirs(os.path.join(HERE, "docs"), exist_ok=True)
     path = os.path.join(HERE, "docs", "data.json")
@@ -421,6 +423,10 @@ def summary(state, last_px, reason="Ringkasan harian"):
     if dh:
         beli = sum(len(d["beli"]) for d in dh.values())
         lines.append(f"Dip & hold: sudah beli {beli}x, sisa dana {rp(sum(d['cash'] for d in dh.values()))}")
+        hari = datetime.now(WIB).strftime("%d/%m")
+        hari_ini = [f"{name(s)} {rp(b['harga'])}" for s, d in dh.items() for b in d["beli"] if b["waktu"].startswith(hari)]
+        if hari_ini:
+            lines.append("Dip & hold beli hari ini: " + ", ".join(hari_ini))
     open_pos = [(s, k["posisi"]) for s, k in state["koin"].items() if k["posisi"]]
     if open_pos:
         lines.append("Posisi terbuka bot utama:")
@@ -437,6 +443,9 @@ def summary(state, last_px, reason="Ringkasan harian"):
     if merah:
         lines.append(f"Sinyal dilewati karena lampu merah: {merah}x")
     lines.append(f"Mulai: {state['mulai']}")
+    for a in state.get("arsip", []):
+        lines.append(f"Trial {a['versi']} ({a['mulai'][:5]}–{a['akhir'][:5]}): utama {a['utama']:+.1f}%, "
+                     f"dip&hold {a['dh']:+.1f}%, hold {a['hold']:+.1f}%")
     notify(f"{reason} - Kantong Bot", "\n".join(lines), "bar_chart", 3)
 
 
@@ -449,7 +458,7 @@ def main():
     now_wib = datetime.now(WIB)
     if state is None:
         state = {"mulai": now_wib.strftime("%d/%m/%Y %H:%M WIB"), "harga_awal": {}, "koin": {},
-                 "riwayat": [], "ringkasan_terakhir": ""}
+                 "riwayat": [], "ringkasan_terakhir": "", "versi": CFG.get("trial_versi", 1)}
         for s, c in data.items():
             state["harga_awal"][s] = c[-1]["Close"]
             state["koin"][s] = {"cash": float(CFG["modal_per_koin"]), "posisi": None, "last_ts": c[-1]["Time"]}
@@ -458,6 +467,38 @@ def main():
                ", ".join(name(s) for s in data) + ".\nBot cek setiap 15 menit. Kamu akan dapat notifikasi "
                "saat ada sinyal beli, target tercapai, atau cut loss, plus ringkasan setiap jam "
                f"{CFG['jam_ringkasan_wib']}:00 WIB.\nIni simulasi, tidak ada uang asli.", "robot,tada", 4)
+    versi = CFG.get("trial_versi", 1)
+    if state.get("versi", 1) != versi and state.get("koin"):
+        # aturan baru: arsipkan hasil lama, mulai ulang kantong Utama, Dip & Hold, Hold (Manual tetap)
+        harga = {}
+        for s_ in state["koin"]:
+            try:
+                harga[s_] = (data[s_][-1]["Close"] if s_ in data else
+                             float(_get_json(f"https://indodax.com/api/ticker/{s_[:-3].lower()}idr")["ticker"]["last"]))
+            except (FetchError, KeyError, ValueError):
+                harga[s_] = None
+        if all(v is not None for v in harga.values()):
+            modal, eq, dh_val, hold = values(state, harga)
+            state.setdefault("arsip", []).append({
+                "versi": state.get("versi", 1), "mulai": state["mulai"], "akhir": now_wib.strftime("%d/%m/%Y %H:%M WIB"),
+                "modal": modal, "utama": round((eq / modal - 1) * 100, 1), "dh": round((dh_val / modal - 1) * 100, 1),
+                "hold": round((hold / modal - 1) * 100, 1), "koin": [name(x) for x in state["koin"]],
+                "trade": len(state["riwayat"]), "menang": sum(1 for x in state["riwayat"] if x["laba"] > 0)})
+        m = state.get("manual")
+        if m:
+            for s_, p_ in m["koin"].items():
+                if s_ in harga and harga[s_]:
+                    p_["harga_terakhir"] = harga[s_]
+        state.update({"versi": versi, "mulai": now_wib.strftime("%d/%m/%Y %H:%M WIB"), "harga_awal": {}, "koin": {},
+                      "riwayat": [], "dip_hold": {}, "dip_hold_mulai": now_wib.strftime("%d/%m/%Y %H:%M WIB"),
+                      "histori": []})
+        a = state.get("arsip", [{}])[-1]
+        notify(f"Kantong Bot: trial v{versi} dimulai (paper)",
+               f"Hasil trial sebelumnya: utama {a.get('utama', 0):+.1f}%, dip & hold {a.get('dh', 0):+.1f}%, "
+               f"hold {a.get('hold', 0):+.1f}%.\nAturan baru: koin {', '.join(name(x) for x in data)}; "
+               f"rugi di cut loss maks {CFG.get('risiko_persen_koin', 100):g}% kas koin (kuning separuh); "
+               "notif Dip & Hold masuk ringkasan harian.\nKantong Utama, Dip & Hold, Hold mulai ulang dari "
+               f"{rp(CFG['modal_per_koin'] * len(data))}. Kantong manual kamu tetap.", "robot,arrows_counterclockwise", 4)
     if "dip_hold" not in state:
         state["dip_hold"] = {}
         state["dip_hold_mulai"] = now_wib.strftime("%d/%m/%Y %H:%M WIB")
