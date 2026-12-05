@@ -3,33 +3,33 @@
  "pair": {
   "EURUSD": {
    "last_ts": 1796422500,
-   "R": 0.511,
+   "R": 0.526,
    "lampu_now": "merah",
    "chg24": 0.11,
    "px": 1.0829542875289917,
-   "R_pip": 55,
+   "R_pip": 57,
    "asia": null,
    "breakout_tgl": "2026-12-01",
    "trend_last_exit": 1796137200
   },
   "GBPUSD": {
    "last_ts": 1796422500,
-   "R": 0.508,
+   "R": 0.512,
    "lampu_now": "merah",
    "chg24": 0.12,
    "px": 1.2988362312316895,
-   "R_pip": 66,
+   "R_pip": 67,
    "asia": null,
    "breakout_tgl": "2026-12-04",
    "trend_last_exit": 1796229900
   },
   "USDJPY": {
    "last_ts": 1796420700,
-   "R": 0.547,
+   "R": 0.544,
    "lampu_now": "hijau",
    "chg24": -0.1,
    "px": 160.70599365234375,
-   "R_pip": 88,
+   "R_pip": 87,
    "asia": null,
    "trend_last_exit": 1796291100,
    "breakout_tgl": "2026-12-04"
