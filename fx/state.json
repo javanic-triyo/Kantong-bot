@@ -2,11 +2,11 @@
  "mulai": "13/11/2026 09:09 WIB",
  "pair": {
   "EURUSD": {
-   "last_ts": 1796686200,
+   "last_ts": 1796688000,
    "R": 0.543,
    "lampu_now": "merah",
-   "chg24": 0.4,
-   "px": 1.087311029434204,
+   "chg24": 0.45,
+   "px": 1.0877841711044312,
    "R_pip": 59,
    "asia": null,
    "breakout_tgl": "2026-12-07",
@@ -14,26 +14,27 @@
    "trailing_last_exit": 1796640300
   },
   "GBPUSD": {
-   "last_ts": 1796686200,
+   "last_ts": 1796688000,
    "R": 0.526,
    "lampu_now": "merah",
-   "chg24": 0.06,
-   "px": 1.299680233001709,
+   "chg24": 0.09,
+   "px": 1.2999505996704102,
    "R_pip": 68,
    "asia": null,
    "breakout_tgl": "2026-12-07",
    "trend_last_exit": 1796229900
   },
   "USDJPY": {
-   "last_ts": 1796686200,
+   "last_ts": 1796688000,
    "R": 0.547,
    "lampu_now": "hijau",
-   "chg24": -0.25,
-   "px": 160.33799743652344,
+   "chg24": -0.3,
+   "px": 160.22999572753906,
    "R_pip": 88,
    "asia": null,
    "trend_last_exit": 1796291100,
-   "breakout_tgl": "2026-12-07"
+   "breakout_tgl": "2026-12-07",
+   "trailing_last_exit": 1796688000
   },
   "USDIDR": {
    "last_ts": 1796684400,
@@ -795,7 +796,7 @@
    ]
   },
   "trailing": {
-   "saldo": 991.5136219406131,
+   "saldo": 983.2821576270399,
    "posisi": {
     "EURUSD": null,
     "GBPUSD": {
@@ -810,18 +811,7 @@
      "best": 1.2981227576065064,
      "sl_awal": 1.3032642029570864
     },
-    "USDJPY": {
-     "arah": "BUY",
-     "harga": 160.64000708007814,
-     "sl": 160.20044566291386,
-     "tp": null,
-     "lot": 0.03,
-     "units": 3000.0,
-     "waktu": "04/12 23:15",
-     "ts": 1796401021,
-     "best": 160.98500061035156,
-     "sl_awal": 160.20044566291386
-    },
+    "USDJPY": null,
     "USDIDR": null
    },
    "riwayat": [
@@ -836,12 +826,24 @@
      "laba": -8.49,
      "pip": -28.3,
      "waktu": "07/12 18:00"
+    },
+    {
+     "pair": "USD/JPY",
+     "arah": "BUY",
+     "beli": 160.64000708007814,
+     "waktu_buka": "04/12 23:15",
+     "tutup": 160.20044566291386,
+     "hasil": "SL",
+     "lot": 0.03,
+     "laba": -8.23,
+     "pip": -44.0,
+     "waktu": "08/12 07:15"
     }
    ],
    "mulai": "04/12/2026 16:17 WIB"
   }
  },
- "terakhir_cek": "08/12/2026 07:02 WIB",
+ "terakhir_cek": "08/12/2026 07:17 WIB",
  "histori": [
   {
    "t": 1794535798,
@@ -4516,6 +4518,13 @@
    "breakout": 1012.47,
    "manual": 997.81,
    "trailing": 986.35
+  },
+  {
+   "t": 1796689021,
+   "trend": 1055.94,
+   "breakout": 1012.47,
+   "manual": 997.81,
+   "trailing": 982.89
   }
  ]
 }
