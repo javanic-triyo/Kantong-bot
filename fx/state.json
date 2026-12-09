@@ -2,11 +2,11 @@
  "mulai": "13/11/2026 09:09 WIB",
  "pair": {
   "EURUSD": {
-   "last_ts": 1796843700,
+   "last_ts": 1796844600,
    "R": 0.496,
    "lampu_now": "merah",
-   "chg24": -0.35,
-   "px": 1.0829542875289917,
+   "chg24": 0.0,
+   "px": 1.0868383646011353,
    "R_pip": 54,
    "asia": null,
    "breakout_tgl": "2026-12-09",
@@ -14,28 +14,28 @@
    "trailing_last_exit": 1796640300
   },
   "GBPUSD": {
-   "last_ts": 1796843700,
+   "last_ts": 1796844600,
    "R": 0.504,
-   "lampu_now": "kuning",
-   "chg24": -0.22,
-   "px": 1.2987180948257446,
-   "R_pip": 65,
+   "lampu_now": "hijau",
+   "chg24": 0.12,
+   "px": 1.3028126955032349,
+   "R_pip": 66,
    "asia": null,
    "breakout_tgl": "2026-12-09",
    "trend_last_exit": 1796816700,
    "trailing_last_exit": 1796816700
   },
   "USDJPY": {
-   "last_ts": 1796843700,
+   "last_ts": 1796844600,
    "R": 0.54,
    "lampu_now": "hijau",
-   "chg24": 0.47,
-   "px": 161.5399932861328,
+   "chg24": 0.3,
+   "px": 161.24099731445312,
    "R_pip": 87,
    "asia": null,
    "trend_last_exit": 1796842800,
    "breakout_tgl": "2026-12-09",
-   "trailing_last_exit": 1796688000
+   "trailing_last_exit": 1796844600
   },
   "USDIDR": {
    "last_ts": 1796843700,
@@ -877,23 +877,11 @@
    ]
   },
   "trailing": {
-   "saldo": 965.7367418739582,
+   "saldo": 982.0199560688209,
    "posisi": {
     "EURUSD": null,
     "GBPUSD": null,
-    "USDJPY": {
-     "arah": "BUY",
-     "harga": 160.36800390625,
-     "sl": 161.24318970472498,
-     "tp": null,
-     "lot": 0.03,
-     "units": 3000.0,
-     "waktu": "08/12 08:15",
-     "ts": 1796692622,
-     "best": 161.6820068359375,
-     "sl_awal": 159.9291867750375,
-     "trail_on": true
-    },
+    "USDJPY": null,
     "USDIDR": null
    },
    "riwayat": [
@@ -944,12 +932,24 @@
      "laba": -6.66,
      "pip": -33.3,
      "waktu": "09/12 19:00"
+    },
+    {
+     "pair": "USD/JPY",
+     "arah": "BUY",
+     "beli": 160.36800390625,
+     "waktu_buka": "08/12 08:15",
+     "tutup": 161.24318970472498,
+     "hasil": "TRAIL",
+     "lot": 0.03,
+     "laba": 16.28,
+     "pip": 87.5,
+     "waktu": "10/12 02:45"
     }
    ],
    "mulai": "04/12/2026 16:17 WIB"
   }
  },
- "terakhir_cek": "10/12/2026 02:32 WIB",
+ "terakhir_cek": "10/12/2026 02:47 WIB",
  "histori": [
   {
    "t": 1794535798,
