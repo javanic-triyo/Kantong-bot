@@ -2,11 +2,11 @@
  "mulai": "13/11/2026 09:09 WIB",
  "pair": {
   "EURUSD": {
-   "last_ts": 1796841900,
+   "last_ts": 1796842800,
    "R": 0.496,
    "lampu_now": "merah",
-   "chg24": 0.09,
-   "px": 1.0875475406646729,
+   "chg24": -0.42,
+   "px": 1.0820168256759644,
    "R_pip": 54,
    "asia": null,
    "breakout_tgl": "2026-12-09",
@@ -14,26 +14,26 @@
    "trailing_last_exit": 1796640300
   },
   "GBPUSD": {
-   "last_ts": 1796841900,
+   "last_ts": 1796842800,
    "R": 0.504,
-   "lampu_now": "hijau",
-   "chg24": 0.23,
-   "px": 1.304103970527649,
-   "R_pip": 66,
+   "lampu_now": "kuning",
+   "chg24": -0.27,
+   "px": 1.2975385189056396,
+   "R_pip": 65,
    "asia": null,
    "breakout_tgl": "2026-12-09",
    "trend_last_exit": 1796816700,
    "trailing_last_exit": 1796816700
   },
   "USDJPY": {
-   "last_ts": 1796841900,
+   "last_ts": 1796842800,
    "R": 0.54,
    "lampu_now": "hijau",
-   "chg24": 0.28,
-   "px": 161.2239990234375,
+   "chg24": 0.53,
+   "px": 161.63600158691406,
    "R_pip": 87,
    "asia": null,
-   "trend_last_exit": 1796291100,
+   "trend_last_exit": 1796842800,
    "breakout_tgl": "2026-12-09",
    "trailing_last_exit": 1796688000
   },
@@ -52,20 +52,11 @@
  "ringkasan_terakhir": "2026-12-09",
  "kantong": {
   "trend": {
-   "saldo": 1041.0889847323472,
+   "saldo": 1057.5168892762154,
    "posisi": {
     "EURUSD": null,
     "GBPUSD": null,
-    "USDJPY": {
-     "arah": "BUY",
-     "harga": 160.51999670410157,
-     "sl": 160.07807556077591,
-     "tp": 161.4038389907529,
-     "lot": 0.03,
-     "units": 3000.0,
-     "waktu": "03/12 21:15",
-     "ts": 1796307421
-    },
+    "USDJPY": null,
     "USDIDR": null
    },
    "riwayat": [
@@ -344,6 +335,18 @@
      "laba": -9.99,
      "pip": -33.3,
      "waktu": "09/12 19:00"
+    },
+    {
+     "pair": "USD/JPY",
+     "arah": "BUY",
+     "beli": 160.51999670410157,
+     "waktu_buka": "03/12 21:15",
+     "tutup": 161.4038389907529,
+     "hasil": "TP",
+     "lot": 0.03,
+     "laba": 16.43,
+     "pip": 88.4,
+     "waktu": "10/12 02:15"
     }
    ]
   },
@@ -881,13 +884,13 @@
     "USDJPY": {
      "arah": "BUY",
      "harga": 160.36800390625,
-     "sl": 160.9011792066781,
+     "sl": 161.21918762952967,
      "tp": null,
      "lot": 0.03,
      "units": 3000.0,
      "waktu": "08/12 08:15",
      "ts": 1796692622,
-     "best": 161.33999633789062,
+     "best": 161.6580047607422,
      "sl_awal": 159.9291867750375,
      "trail_on": true
     },
@@ -946,7 +949,7 @@
    "mulai": "04/12/2026 16:17 WIB"
   }
  },
- "terakhir_cek": "10/12/2026 02:02 WIB",
+ "terakhir_cek": "10/12/2026 02:17 WIB",
  "histori": [
   {
    "t": 1794535798,
@@ -4922,6 +4925,13 @@
    "breakout": 1040.12,
    "manual": 997.81,
    "trailing": 980.85
+  },
+  {
+   "t": 1796843822,
+   "trend": 1057.52,
+   "breakout": 1040.12,
+   "manual": 997.81,
+   "trailing": 989.27
   }
  ]
 }
