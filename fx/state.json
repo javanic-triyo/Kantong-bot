@@ -2,10 +2,10 @@
  "mulai": "13/11/2026 09:09 WIB",
  "pair": {
   "EURUSD": {
-   "last_ts": 1796868900,
+   "last_ts": 1796869800,
    "R": 0.511,
    "lampu_now": "kuning",
-   "chg24": 0.12,
+   "chg24": 0.13,
    "px": 1.088139295578003,
    "R_pip": 56,
    "asia": null,
@@ -14,11 +14,11 @@
    "trailing_last_exit": 1796640300
   },
   "GBPUSD": {
-   "last_ts": 1796868900,
+   "last_ts": 1796869800,
    "R": 0.508,
    "lampu_now": "hijau",
-   "chg24": 0.13,
-   "px": 1.3032711744308472,
+   "chg24": 0.15,
+   "px": 1.303288221359253,
    "R_pip": 66,
    "asia": null,
    "breakout_tgl": "2026-12-09",
@@ -26,11 +26,11 @@
    "trailing_last_exit": 1796816700
   },
   "USDJPY": {
-   "last_ts": 1796868900,
+   "last_ts": 1796869800,
    "R": 0.537,
    "lampu_now": "hijau",
    "chg24": 0.17,
-   "px": 161.0279998779297,
+   "px": 161.08299255371094,
    "R_pip": 86,
    "asia": null,
    "trend_last_exit": 1796842800,
@@ -56,7 +56,16 @@
    "posisi": {
     "EURUSD": null,
     "GBPUSD": null,
-    "USDJPY": null,
+    "USDJPY": {
+     "arah": "BUY",
+     "harga": 161.09699255371095,
+     "sl": 160.66451305670682,
+     "tp": 161.9619515477192,
+     "lot": 0.03,
+     "units": 3000.0,
+     "waktu": "10/12 09:45",
+     "ts": 1796870821
+    },
     "USDIDR": null
    },
    "riwayat": [
@@ -881,7 +890,18 @@
    "posisi": {
     "EURUSD": null,
     "GBPUSD": null,
-    "USDJPY": null,
+    "USDJPY": {
+     "arah": "BUY",
+     "harga": 161.09699255371095,
+     "sl": 160.66451305670682,
+     "tp": null,
+     "lot": 0.03,
+     "units": 3000.0,
+     "waktu": "10/12 09:45",
+     "ts": 1796870821,
+     "best": 161.09699255371095,
+     "sl_awal": 160.66451305670682
+    },
     "USDIDR": null
    },
    "riwayat": [
@@ -949,7 +969,7 @@
    "mulai": "04/12/2026 16:17 WIB"
   }
  },
- "terakhir_cek": "10/12/2026 09:32 WIB",
+ "terakhir_cek": "10/12/2026 09:47 WIB",
  "histori": [
   {
    "t": 1794535798,
