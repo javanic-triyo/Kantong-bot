@@ -39,11 +39,11 @@
   },
   "USDIDR": {
    "last_ts": 1797027300,
-   "R": 0.53,
+   "R": 0.533,
    "lampu_now": "hijau",
    "chg24": -0.09,
    "px": 18295.0,
-   "R_pip": 97,
+   "R_pip": 98,
    "asia": null,
    "trend_last_exit": 1796803200,
    "trailing_last_exit": 1796803200
@@ -1062,7 +1062,7 @@
    "mulai": "04/12/2026 16:17 WIB"
   }
  },
- "terakhir_cek": "14/12/2026 06:47 WIB",
+ "terakhir_cek": "14/12/2026 07:02 WIB",
  "histori": [
   {
    "t": 1794535798,
