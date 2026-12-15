@@ -2,11 +2,11 @@
  "mulai": "13/11/2026 09:09 WIB",
  "pair": {
   "EURUSD": {
-   "last_ts": 1797366600,
+   "last_ts": 1797367500,
    "R": 0.526,
    "lampu_now": "merah",
-   "chg24": 0.26,
-   "px": 1.077470064163208,
+   "chg24": 0.22,
+   "px": 1.0770059823989868,
    "R_pip": 57,
    "asia": null,
    "breakout_tgl": "2026-12-11",
@@ -14,11 +14,11 @@
    "trailing_last_exit": 1796640300
   },
   "GBPUSD": {
-   "last_ts": 1797366600,
+   "last_ts": 1797367500,
    "R": 0.512,
    "lampu_now": "merah",
-   "chg24": 0.02,
-   "px": 1.2850167751312256,
+   "chg24": -0.0,
+   "px": 1.2845380306243896,
    "R_pip": 66,
    "asia": null,
    "breakout_tgl": "2026-12-11",
@@ -26,11 +26,11 @@
    "trailing_last_exit": 1797354000
   },
   "USDJPY": {
-   "last_ts": 1797366600,
+   "last_ts": 1797367500,
    "R": 0.529,
    "lampu_now": "hijau",
-   "chg24": -0.03,
-   "px": 161.78399658203125,
+   "chg24": 0.03,
+   "px": 161.80099487304688,
    "R_pip": 86,
    "asia": null,
    "trend_last_exit": 1797245100,
@@ -54,7 +54,16 @@
   "trend": {
    "saldo": 1083.5985792200242,
    "posisi": {
-    "EURUSD": null,
+    "EURUSD": {
+     "arah": "SELL",
+     "harga": 1.0770059823989868,
+     "sl": 1.0798402159477154,
+     "tp": 1.0713375153015297,
+     "lot": 0.03,
+     "units": 3000.0,
+     "waktu": "16/12 04:00",
+     "ts": 1797368522
+    },
     "GBPUSD": null,
     "USDJPY": null,
     "USDIDR": null
@@ -975,7 +984,18 @@
   "trailing": {
    "saldo": 1008.0951578291747,
    "posisi": {
-    "EURUSD": null,
+    "EURUSD": {
+     "arah": "SELL",
+     "harga": 1.0770059823989868,
+     "sl": 1.0798402159477154,
+     "tp": null,
+     "lot": 0.03,
+     "units": 3000.0,
+     "waktu": "16/12 04:00",
+     "ts": 1797368522,
+     "best": 1.0770059823989868,
+     "sl_awal": 1.0798402159477154
+    },
     "GBPUSD": null,
     "USDJPY": null,
     "USDIDR": null
@@ -1081,7 +1101,7 @@
    "mulai": "04/12/2026 16:17 WIB"
   }
  },
- "terakhir_cek": "16/12/2026 03:47 WIB",
+ "terakhir_cek": "16/12/2026 04:02 WIB",
  "histori": [
   {
    "t": 1794535798,
