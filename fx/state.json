@@ -2,11 +2,11 @@
  "mulai": "13/11/2026 09:09 WIB",
  "pair": {
   "EURUSD": {
-   "last_ts": 1797353100,
+   "last_ts": 1797354000,
    "R": 0.526,
    "lampu_now": "merah",
-   "chg24": 0.18,
-   "px": 1.0764262676239014,
+   "chg24": 0.23,
+   "px": 1.0768898725509644,
    "R_pip": 57,
    "asia": null,
    "breakout_tgl": "2026-12-11",
@@ -14,23 +14,23 @@
    "trailing_last_exit": 1796640300
   },
   "GBPUSD": {
-   "last_ts": 1797353100,
+   "last_ts": 1797354000,
    "R": 0.512,
    "lampu_now": "merah",
-   "chg24": -0.11,
-   "px": 1.2841256856918335,
+   "chg24": -0.0,
+   "px": 1.2850828170776367,
    "R_pip": 66,
    "asia": null,
    "breakout_tgl": "2026-12-11",
    "trend_last_exit": 1797237900,
-   "trailing_last_exit": 1796911200
+   "trailing_last_exit": 1797354000
   },
   "USDJPY": {
-   "last_ts": 1797353100,
+   "last_ts": 1797354000,
    "R": 0.529,
    "lampu_now": "hijau",
-   "chg24": 0.09,
-   "px": 161.92599487304688,
+   "chg24": 0.04,
+   "px": 161.83799743652344,
    "R_pip": 86,
    "asia": null,
    "trend_last_exit": 1797245100,
@@ -38,7 +38,7 @@
    "trailing_last_exit": 1796844600
   },
   "USDIDR": {
-   "last_ts": 1797347700,
+   "last_ts": 1797354000,
    "R": 0.533,
    "lampu_now": "hijau",
    "chg24": -0.2,
@@ -973,22 +973,10 @@
    ]
   },
   "trailing": {
-   "saldo": 975.0889016102026,
+   "saldo": 996.7686467428872,
    "posisi": {
     "EURUSD": null,
-    "GBPUSD": {
-     "arah": "SELL",
-     "harga": 1.295823574066162,
-     "sl": 1.2849837014998198,
-     "tp": null,
-     "lot": 0.02,
-     "units": 2000.0,
-     "waktu": "11/12 19:30",
-     "ts": 1796992322,
-     "best": 1.2815742432403565,
-     "sl_awal": 1.2992330323256254,
-     "trail_on": true
-    },
+    "GBPUSD": null,
     "USDJPY": {
      "arah": "BUY",
      "harga": 161.09699255371095,
@@ -1076,12 +1064,24 @@
      "laba": -6.93,
      "pip": -34.7,
      "waktu": "10/12 21:15"
+    },
+    {
+     "pair": "GBP/USD",
+     "arah": "SELL",
+     "beli": 1.295823574066162,
+     "waktu_buka": "11/12 19:30",
+     "tutup": 1.2849837014998198,
+     "hasil": "TRAIL",
+     "lot": 0.02,
+     "laba": 21.68,
+     "pip": 108.4,
+     "waktu": "16/12 00:15"
     }
    ],
    "mulai": "04/12/2026 16:17 WIB"
   }
  },
- "terakhir_cek": "16/12/2026 00:02 WIB",
+ "terakhir_cek": "16/12/2026 00:17 WIB",
  "histori": [
   {
    "t": 1794535798,
@@ -6051,6 +6051,13 @@
    "breakout": 1110.57,
    "manual": 997.81,
    "trailing": 1013.46
+  },
+  {
+   "t": 1797355021,
+   "trend": 1083.6,
+   "breakout": 1110.57,
+   "manual": 997.81,
+   "trailing": 1010.5
   }
  ]
 }
