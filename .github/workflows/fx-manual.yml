@@ -6,7 +6,7 @@ on:
       pair:
         description: "Pair"
         type: choice
-        options: [EUR/USD, GBP/USD, USD/JPY, USD/IDR]
+        options: [EUR/USD, GBP/USD, USD/JPY, USD/IDR, AUD/USD, USD/CAD, USD/CHF, NZD/USD]
       aksi:
         description: "BUY (tebak naik), SELL (tebak turun), atau TUTUP posisi"
         type: choice

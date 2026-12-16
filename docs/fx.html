@@ -157,6 +157,8 @@ const SERIES = [
   { key: "breakout", label: "Breakout London", color: "var(--series-2)" },
   { key: "manual",   label: "Manual kamu",     color: "var(--series-3)" },
   { key: "trailing", label: "Trailing tren",   color: "var(--series-4)" },
+  { key: "trend_plus",    label: "Trend+ (8 pair)",    color: "#8f5bd8" },
+  { key: "breakout_plus", label: "Breakout+ (8 pair)", color: "#d6458a" },
 ];
 const usd = x => x == null ? "-" : (x < 0 ? "-" : "") + "$" + Math.abs(x).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const pct = (x, d = 1) => (x > 0 ? "+" : "") + x.toFixed(d).replace(".", ",") + "%";

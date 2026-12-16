@@ -21,7 +21,14 @@ Dua kantong dibandingkan, masing-masing modal pura-pura sendiri:
      Masuk sama persis dengan Trend 2 arah. Cut loss awal -0,5R, TANPA target tetap.
      Setelah untung >= 0,75R, cut loss ikut naik: selalu 0,5R di belakang harga terbaik.
 
-Grup korelasi: EUR/USD & GBP/USD maks 1 posisi searah per kantong.
+  4. TREND+ dan 5. BREAKOUT+ (trial mulai 16/12/2026): 8 pair (tambah AUD/USD, USD/CAD, USD/CHF, NZD/USD)
+     dan syarat lebih longgar supaya trade lebih sering:
+       Trend+   : koreksi >= 0,3R (bukan 0,4R), skor >= 2/4 (bukan 3/4), TIDAK masuk jam Asia 07:00-14:00 WIB.
+       Breakout+: maks 2 trade per pair per hari (bukan 1).
+     Maks 3 posisi dengan arah USD yang sama per kantong (semua pair ini melibatkan USD).
+     Kantong 1-3 tetap memakai 4 pair lama dan aturan lama, supaya hasilnya bisa dibandingkan.
+
+Grup korelasi: EUR/USD & GBP/USD, AUD/USD & NZD/USD maks 1 posisi searah per kantong.
 Ukuran posisi: risiko 1% modal per trade, lot dihitung dari jarak cut loss.
 Biaya: spread (pip) per pair, lihat config.json.
 Data harga: Yahoo Finance (publik, candle 15 menit). Tidak ada akun broker, tidak ada uang asli.
@@ -40,7 +47,18 @@ BAR = 900            # 15 menit
 LONG = 800           # EMA ~8 hari trading
 SLOPE = 96           # bandingkan dengan 1 hari trading sebelumnya
 KANTONG = {"trend": "Trend 2 arah", "breakout": "Breakout London", "manual": "Manual kamu",
-           "trailing": "Trailing tren"}
+           "trailing": "Trailing tren", "trend_plus": "Trend+ (8 pair)", "breakout_plus": "Breakout+ (8 pair)"}
+PLUS = ("trend_plus", "breakout_plus")
+
+
+def pair_lama(pair):
+    return pair in CFG.get("pairs_lama", CFG["pairs"])
+
+
+def arah_usd(pair, arah):
+    """+1 = posisi ini untung kalau USD menguat, -1 = untung kalau USD melemah."""
+    beli_usd = pair.startswith("USD")
+    return 1 if (arah == "BUY") == beli_usd else -1
 
 
 # ---------------------------------------------------------------- data
@@ -205,6 +223,12 @@ def open_pos(state, kid, pair, arah, px_bid, sl, tp, tstr, alasan):
         if pair in grup and any((kt["posisi"].get(q) or {}).get("arah") == arah for q in grup if q != pair):
             print(f"lewati {kid} {arah} {nama(pair)}: sudah ada posisi searah di grup korelasi {grup}")
             return False
+    if kid in PLUS:                                                      # batasi taruhan searah USD
+        d = arah_usd(pair, arah)
+        n = sum(1 for q, x in kt["posisi"].items() if x and arah_usd(q, x["arah"]) == d)
+        if n >= CFG.get("plus_maks_searah_usd", 3):
+            print(f"lewati {kid} {arah} {nama(pair)}: sudah {n} posisi searah USD")
+            return False
     lot, units = size(pair, kt["saldo"], entry, sl)
     if lot < 0.01:
         return False
@@ -308,19 +332,23 @@ def process_pair(pair, c, state):
 
         # ---- exit dulu
         for kid in KANTONG:
-            if check_exit(state, kid, pair, T[i], O[i], H[i], L[i], C[i], tstr) and kid in ("trend", "trailing"):
+            if check_exit(state, kid, pair, T[i], O[i], H[i], L[i], C[i], tstr) and kid in ("trend", "trailing", "trend_plus"):
                 info[f"{kid}_last_exit"] = T[i]
-        bp = state["kantong"]["breakout"]["posisi"].get(pair)
-        if bp and (jam >= CFG["tutup_semua_wib"] or tc.date().isoformat() != bp.get("tgl")):
-            px = C[i] if bp["arah"] == "BUY" else C[i] + spread(pair)
-            close_pos(state, "breakout", pair, px, "TUTUP", tstr)
+        for kb_id in ("breakout", "breakout_plus"):
+            bp = state["kantong"][kb_id]["posisi"].get(pair)
+            if bp and (jam >= CFG["tutup_semua_wib"] or tc.date().isoformat() != bp.get("tgl")):
+                px = C[i] if bp["arah"] == "BUY" else C[i] + spread(pair)
+                close_pos(state, kb_id, pair, px, "TUTUP", tstr)
 
         # ---- lampu tren
         naik = C[i] > eL[i] and eL[i] > eL[i - SLOPE]
         turun = C[i] < eL[i] and eL[i] < eL[i - SLOPE]
 
-        # ---- kantong TREND 2 ARAH + TRAILING TREN (sinyal masuk sama)
-        for kid in ("trend", "trailing"):
+        # ---- kantong TREND 2 ARAH + TRAILING TREN (sinyal masuk sama) + TREND+ (syarat lebih longgar)
+        varian = [("trend", koreksi, 3), ("trailing", koreksi, 3)] if pair_lama(pair) else []
+        if not (CFG.get("plus_tanpa_jam_asia", True) and CFG["asia_mulai_wib"] <= jam < CFG["asia_selesai_wib"]):
+            varian.append(("trend_plus", CFG.get("plus_koreksi_kali_R", 0.3) * R, CFG.get("plus_skor_min", 2)))
+        for kid, koreksi_k, skor_min in varian:
           kt = state["kantong"][kid]
           tp_k = (lambda e, arah: None) if kid == "trailing" else (lambda e, arah: e * (1 + tp_t) if arah == "BUY" else e * (1 - tp_t))
           if not kt["posisi"].get(pair) and T[i] - info.get(f"{kid}_last_exit", 0) >= 4 * BAR:
@@ -329,7 +357,7 @@ def process_pair(pair, c, state):
                   dip = (1 - C[i] / hi24) * 100
                   skor = (any(r[j - 1] < 40 <= r[j] for j in range(max(1, i - 3), i + 1))
                           + (C[i] > e20[i]) + (min(L[i - 7:i + 1]) > min(L[i - 15:i - 7])) + (C[i] > O[i]))
-                  if dip >= koreksi and skor >= 3:
+                  if dip >= koreksi_k and skor >= skor_min:
                       e = C[i] + spread(pair)
                       open_pos(state, kid, pair, "BUY", C[i], e * (1 - sl_t), tp_k(e, "BUY"), tstr,
                                   f"Lampu HIJAU (tren naik). Koreksi {dip:.2f}% dari high 24 jam lalu mantul "
@@ -338,17 +366,37 @@ def process_pair(pair, c, state):
                   naik_pct = (C[i] / lo24 - 1) * 100
                   skor = (any(r[j - 1] > 60 >= r[j] for j in range(max(1, i - 3), i + 1))
                           + (C[i] < e20[i]) + (max(H[i - 7:i + 1]) < max(H[i - 15:i - 7])) + (C[i] < O[i]))
-                  if naik_pct >= koreksi and skor >= 3:
+                  if naik_pct >= koreksi_k and skor >= skor_min:
                       e = C[i]
                       open_pos(state, kid, pair, "SELL", C[i], e * (1 + sl_t), tp_k(e, "SELL"), tstr,
                                   f"Lampu MERAH (tren turun). Naik {naik_pct:.2f}% dari low 24 jam lalu gagal "
                                   f"(skor {skor}/4).")
 
-        # ---- kantong BREAKOUT LONDON
+        # ---- kantong BREAKOUT LONDON (lama: 1 trade/hari) + BREAKOUT+ (maks 2 trade/hari)
         a = asia.get(tc.date())
         tgl = tc.date().isoformat()
-        kb = state["kantong"]["breakout"]
+        hp = info.setdefault("breakout_plus_hari", {})
+        if hp.get("tgl") != tgl:
+            hp.update({"tgl": tgl, "n": 0})
+        kb = state["kantong"]["breakout_plus"]
         if (pair not in CFG.get("hanya_trend", []) and a and a[2] >= 24 and CFG["asia_selesai_wib"] < jam <= CFG["breakout_sampai_wib"]
+                and not kb["posisi"].get(pair) and hp["n"] < CFG.get("plus_breakout_maks_per_hari", 2) and tc.weekday() < 5):
+            hi, lo = a[0], a[1]
+            lebar = (hi / lo - 1) * 100
+            if CFG["range_min_kali_R"] * R <= lebar <= CFG["range_maks_kali_R"] * R:
+                mid = (hi + lo) / 2
+                arah = "BUY" if C[i] > hi else ("SELL" if C[i] < lo else None)
+                if arah:
+                    e = C[i] + spread(pair) if arah == "BUY" else C[i]
+                    tp = e + CFG["breakout_tp_kali_risiko"] * (e - mid)
+                    ket = (f"Range Asia {fmt_px(pair, lo)} - {fmt_px(pair, hi)} ({(hi - lo) / pip(pair):.0f} pip), "
+                           f"harga tembus ke {'atas' if arah == 'BUY' else 'bawah'}. Trade ke-{hp['n'] + 1} hari ini. "
+                           f"Ditutup paling lambat {CFG['tutup_semua_wib']}:00 WIB.")
+                    if open_pos(state, "breakout_plus", pair, arah, C[i], mid, tp, tstr, ket):
+                        kb["posisi"][pair]["tgl"] = tgl
+                        hp["n"] += 1
+        kb = state["kantong"]["breakout"]
+        if (pair_lama(pair) and pair not in CFG.get("hanya_trend", []) and a and a[2] >= 24 and CFG["asia_selesai_wib"] < jam <= CFG["breakout_sampai_wib"]
                 and not kb["posisi"].get(pair) and info.get("breakout_tgl") != tgl and tc.weekday() < 5):
             hi, lo = a[0], a[1]
             lebar = (hi / lo - 1) * 100

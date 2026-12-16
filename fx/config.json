@@ -1,5 +1,6 @@
 {
-  "pairs": ["EURUSD", "GBPUSD", "USDJPY", "USDIDR"],
+  "pairs": ["EURUSD", "GBPUSD", "USDJPY", "USDIDR", "AUDUSD", "USDCAD", "USDCHF", "NZDUSD"],
+  "pairs_lama": ["EURUSD", "GBPUSD", "USDJPY", "USDIDR"],
   "hanya_trend": ["USDIDR"],
   "spread_pip": {"EURUSD": 1.2, "GBPUSD": 1.8, "USDJPY": 1.4, "AUDUSD": 1.4, "USDCHF": 1.6, "USDCAD": 1.8, "NZDUSD": 1.8, "USDIDR": 30},
   "modal_usd": 1000,
@@ -13,7 +14,13 @@
   "trail_aktif_kali_R": 0.75,
   "trail_jarak_kali_R": 0.5,
 
-  "grup_korelasi": [["EURUSD", "GBPUSD"]],
+  "grup_korelasi": [["EURUSD", "GBPUSD"], ["AUDUSD", "NZDUSD"]],
+
+  "plus_koreksi_kali_R": 0.3,
+  "plus_skor_min": 2,
+  "plus_tanpa_jam_asia": true,
+  "plus_breakout_maks_per_hari": 2,
+  "plus_maks_searah_usd": 3,
 
   "asia_mulai_wib": 7,
   "asia_selesai_wib": 14,
