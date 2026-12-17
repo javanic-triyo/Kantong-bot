@@ -2,10 +2,10 @@
  "mulai": "13/11/2026 09:09 WIB",
  "pair": {
   "EURUSD": {
-   "last_ts": 1797481800,
+   "last_ts": 1797482700,
    "R": 0.564,
    "lampu_now": "merah",
-   "chg24": -0.58,
+   "chg24": -0.59,
    "px": 1.0681477785110474,
    "R_pip": 60,
    "asia": null,
@@ -18,11 +18,11 @@
    }
   },
   "GBPUSD": {
-   "last_ts": 1797481800,
+   "last_ts": 1797482700,
    "R": 0.545,
    "lampu_now": "merah",
-   "chg24": -0.37,
-   "px": 1.2770413160324097,
+   "chg24": -0.38,
+   "px": 1.2769761085510254,
    "R_pip": 70,
    "asia": null,
    "breakout_tgl": "2026-12-16",
@@ -34,11 +34,11 @@
    }
   },
   "USDJPY": {
-   "last_ts": 1797481800,
+   "last_ts": 1797482700,
    "R": 0.516,
    "lampu_now": "hijau",
    "chg24": 0.06,
-   "px": 162.1020050048828,
+   "px": 162.093994140625,
    "R_pip": 84,
    "asia": null,
    "trend_last_exit": 1797245100,
@@ -66,11 +66,11 @@
    "trend_plus_last_exit": 1797429600
   },
   "AUDUSD": {
-   "last_ts": 1797481800,
+   "last_ts": 1797482700,
    "R": 0.683,
    "lampu_now": "merah",
-   "chg24": -0.32,
-   "px": 0.6406971216201782,
+   "chg24": -0.34,
+   "px": 0.6404508352279663,
    "R_pip": 44,
    "asia": null,
    "breakout_plus_hari": {
@@ -79,11 +79,11 @@
    }
   },
   "USDCAD": {
-   "last_ts": 1797481800,
+   "last_ts": 1797482700,
    "R": 0.493,
    "lampu_now": "hijau",
-   "chg24": 0.16,
-   "px": 1.4463900327682495,
+   "chg24": 0.15,
+   "px": 1.4464399814605713,
    "R_pip": 71,
    "asia": null,
    "breakout_plus_hari": {
@@ -92,11 +92,11 @@
    }
   },
   "USDCHF": {
-   "last_ts": 1797481800,
+   "last_ts": 1797482700,
    "R": 0.664,
    "lampu_now": "hijau",
-   "chg24": 0.29,
-   "px": 0.8727200031280518,
+   "chg24": 0.28,
+   "px": 0.8726800084114075,
    "R_pip": 58,
    "asia": null,
    "breakout_plus_hari": {
@@ -105,11 +105,11 @@
    }
   },
   "NZDUSD": {
-   "last_ts": 1797481800,
+   "last_ts": 1797482700,
    "R": 0.746,
    "lampu_now": "merah",
-   "chg24": -0.55,
-   "px": 0.5320563912391663,
+   "chg24": -0.57,
+   "px": 0.5319432020187378,
    "R_pip": 40,
    "asia": null,
    "breakout_plus_hari": {
@@ -1321,7 +1321,7 @@
    "mulai": "16/12/2026 08:32 WIB"
   }
  },
- "terakhir_cek": "17/12/2026 11:47 WIB",
+ "terakhir_cek": "17/12/2026 12:02 WIB",
  "histori": [
   {
    "t": 1794535798,
