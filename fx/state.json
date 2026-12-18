@@ -69,10 +69,10 @@
    "trend_plus_last_exit": 1797429600
   },
   "AUDUSD": {
-   "last_ts": 1797634800,
+   "last_ts": 1797635700,
    "R": 0.691,
    "lampu_now": "merah",
-   "chg24": 0.25,
+   "chg24": 0.21,
    "px": 0.6462453007698059,
    "R_pip": 45,
    "asia": null,
@@ -83,10 +83,10 @@
    "trend_plus_last_exit": 1797511500
   },
   "USDCAD": {
-   "last_ts": 1797631200,
+   "last_ts": 1797634800,
    "R": 0.481,
    "lampu_now": "hijau",
-   "chg24": -0.1,
+   "chg24": -0.07,
    "px": 1.4422999620437622,
    "R_pip": 69,
    "asia": null,
@@ -1612,7 +1612,7 @@
    "mulai": "16/12/2026 08:32 WIB"
   }
  },
- "terakhir_cek": "19/12/2026 06:17 WIB",
+ "terakhir_cek": "19/12/2026 06:32 WIB",
  "histori": [
   {
    "t": 1794535798,
