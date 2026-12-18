@@ -1,7 +1,9 @@
 {
  "tgl": "2026-12-18",
  "alert": {
-  "BRIS": "naik"
+  "BRIS": "naik",
+  "BBRI": "naik",
+  "KLBF": "naik"
  },
- "ringkasan": "2026-12-17"
+ "ringkasan": "2026-12-18"
 }
