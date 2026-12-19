@@ -70,11 +70,11 @@
   },
   "AUDUSD": {
    "last_ts": 1797635700,
-   "R": 0.691,
+   "R": 0.68,
    "lampu_now": "merah",
    "chg24": 0.21,
    "px": 0.6462453007698059,
-   "R_pip": 45,
+   "R_pip": 44,
    "asia": null,
    "breakout_plus_hari": {
     "tgl": "2026-12-19",
@@ -1612,7 +1612,7 @@
    "mulai": "16/12/2026 08:32 WIB"
   }
  },
- "terakhir_cek": "19/12/2026 08:02 WIB",
+ "terakhir_cek": "19/12/2026 08:17 WIB",
  "histori": [
   {
    "t": 1794535798,
@@ -7278,6 +7278,15 @@
   },
   {
    "t": 1797639422,
+   "trend": 1085.36,
+   "breakout": 1148.03,
+   "manual": 997.81,
+   "trailing": 1020.24,
+   "trend_plus": 958.99,
+   "breakout_plus": 1021.94
+  },
+  {
+   "t": 1797643021,
    "trend": 1085.36,
    "breakout": 1148.03,
    "manual": 997.81,
