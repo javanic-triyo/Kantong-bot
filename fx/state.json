@@ -2,10 +2,10 @@
  "mulai": "13/11/2026 09:09 WIB",
  "pair": {
   "EURUSD": {
-   "last_ts": 1797989400,
+   "last_ts": 1797990300,
    "R": 0.531,
    "lampu_now": "merah",
-   "chg24": 0.02,
+   "chg24": 0.05,
    "px": 1.0698620080947876,
    "R_pip": 57,
    "asia": null,
@@ -19,11 +19,11 @@
    "trend_plus_last_exit": 1797606000
   },
   "GBPUSD": {
-   "last_ts": 1797989400,
+   "last_ts": 1797990300,
    "R": 0.525,
    "lampu_now": "merah",
-   "chg24": 0.18,
-   "px": 1.278608798980713,
+   "chg24": 0.23,
+   "px": 1.2787396907806396,
    "R_pip": 67,
    "asia": null,
    "breakout_tgl": "2026-12-22",
@@ -36,11 +36,11 @@
    "trend_plus_last_exit": 1797945300
   },
   "USDJPY": {
-   "last_ts": 1797989400,
+   "last_ts": 1797990300,
    "R": 0.516,
    "lampu_now": "hijau",
-   "chg24": -0.01,
-   "px": 161.67999267578125,
+   "chg24": -0.05,
+   "px": 161.6719970703125,
    "R_pip": 83,
    "asia": null,
    "trend_last_exit": 1797561000,
@@ -69,11 +69,11 @@
    "trend_plus_last_exit": 1797429600
   },
   "AUDUSD": {
-   "last_ts": 1797989400,
+   "last_ts": 1797990300,
    "R": 0.663,
    "lampu_now": "hijau",
-   "chg24": 0.28,
-   "px": 0.6504911184310913,
+   "chg24": 0.31,
+   "px": 0.6506181359291077,
    "R_pip": 43,
    "asia": null,
    "breakout_plus_hari": {
@@ -83,11 +83,11 @@
    "trend_plus_last_exit": 1797511500
   },
   "USDCAD": {
-   "last_ts": 1797989400,
+   "last_ts": 1797990300,
    "R": 0.481,
    "lampu_now": "merah",
-   "chg24": -0.19,
-   "px": 1.4346699714660645,
+   "chg24": -0.23,
+   "px": 1.4346200227737427,
    "R_pip": 69,
    "asia": null,
    "breakout_plus_hari": {
@@ -97,11 +97,11 @@
    "trend_plus_last_exit": 1797867900
   },
   "USDCHF": {
-   "last_ts": 1797989400,
+   "last_ts": 1797990300,
    "R": 0.664,
    "lampu_now": "hijau",
-   "chg24": -0.15,
-   "px": 0.8648899793624878,
+   "chg24": -0.21,
+   "px": 0.8650799989700317,
    "R_pip": 57,
    "asia": null,
    "breakout_plus_hari": {
@@ -111,11 +111,11 @@
    "trend_plus_last_exit": 1797947100
   },
   "NZDUSD": {
-   "last_ts": 1797989400,
+   "last_ts": 1797990300,
    "R": 0.713,
    "lampu_now": "hijau",
-   "chg24": 0.46,
-   "px": 0.53879314661026,
+   "chg24": 0.53,
+   "px": 0.5389382839202881,
    "R_pip": 38,
    "asia": null,
    "breakout_plus_hari": {
@@ -1840,7 +1840,7 @@
    "mulai": "16/12/2026 08:32 WIB"
   }
  },
- "terakhir_cek": "23/12/2026 08:47 WIB",
+ "terakhir_cek": "23/12/2026 09:02 WIB",
  "histori": [
   {
    "t": 1794535798,
