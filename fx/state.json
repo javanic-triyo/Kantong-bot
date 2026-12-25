@@ -78,10 +78,10 @@
    "trend_plus_last_exit": 1797429600
   },
   "AUDUSD": {
-   "last_ts": 1798229700,
+   "last_ts": 1798230600,
    "R": 0.642,
    "lampu_now": "hijau",
-   "chg24": 0.06,
+   "chg24": 0.01,
    "px": 0.6525711417198181,
    "R_pip": 42,
    "asia": null,
@@ -2130,7 +2130,7 @@
    "mulai": "16/12/2026 08:32 WIB"
   }
  },
- "terakhir_cek": "26/12/2026 03:32 WIB",
+ "terakhir_cek": "26/12/2026 03:47 WIB",
  "histori": [
   {
    "t": 1794535798,
