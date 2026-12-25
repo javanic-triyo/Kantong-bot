@@ -78,10 +78,10 @@
    "trend_plus_last_exit": 1797429600
   },
   "AUDUSD": {
-   "last_ts": 1798209000,
+   "last_ts": 1798210800,
    "R": 0.642,
    "lampu_now": "hijau",
-   "chg24": 0.1,
+   "chg24": 0.15,
    "px": 0.6525711417198181,
    "R_pip": 42,
    "asia": [
@@ -95,10 +95,10 @@
    "trend_plus_last_exit": 1797511500
   },
   "USDCAD": {
-   "last_ts": 1798207200,
+   "last_ts": 1798210800,
    "R": 0.483,
    "lampu_now": "merah",
-   "chg24": -0.13,
+   "chg24": -0.16,
    "px": 1.4341000318527222,
    "R_pip": 69,
    "asia": [
@@ -1733,7 +1733,7 @@
    "mulai": "16/12/2026 08:32 WIB"
   },
   "breakout_plus": {
-   "saldo": 983.7288319915165,
+   "saldo": 979.4615746820815,
    "posisi": {
     "EURUSD": {
      "arah": "BUY",
@@ -1760,17 +1760,7 @@
     },
     "USDIDR": null,
     "AUDUSD": null,
-    "USDCAD": {
-     "arah": "BUY",
-     "harga": 1.4347799956130982,
-     "sl": 1.4333499670028687,
-     "tp": 1.4376400528335573,
-     "lot": 0.09,
-     "units": 9000.0,
-     "waktu": "25/12 14:30",
-     "ts": 1798183923,
-     "tgl": "2026-12-25"
-    },
+    "USDCAD": null,
     "USDCHF": {
      "arah": "SELL",
      "harga": 0.8611000180244446,
@@ -2132,12 +2122,24 @@
      "laba": -9.32,
      "pip": -13.3,
      "waktu": "25/12 14:30"
+    },
+    {
+     "pair": "USD/CAD",
+     "arah": "BUY",
+     "beli": 1.4347799956130982,
+     "waktu_buka": "25/12 14:30",
+     "tutup": 1.4341000318527222,
+     "hasil": "TUTUP",
+     "lot": 0.09,
+     "laba": -4.27,
+     "pip": -6.8,
+     "waktu": "25/12 22:15"
     }
    ],
    "mulai": "16/12/2026 08:32 WIB"
   }
  },
- "terakhir_cek": "25/12/2026 22:02 WIB",
+ "terakhir_cek": "25/12/2026 22:17 WIB",
  "histori": [
   {
    "t": 1794535798,
@@ -9225,6 +9227,15 @@
   },
   {
    "t": 1798208222,
+   "trend": 1078.89,
+   "breakout": 1104.3,
+   "manual": 997.81,
+   "trailing": 1014.22,
+   "trend_plus": 928.8,
+   "breakout_plus": 972.38
+  },
+  {
+   "t": 1798211822,
    "trend": 1078.89,
    "breakout": 1104.3,
    "manual": 997.81,
