@@ -30,10 +30,10 @@
    "sepi": false,
    "liq": {
     "vol24": 4267050000.0,
-    "spread": 0.0912825,
-    "depth5": 2519590000.0,
+    "spread": 0.0772445,
+    "depth5": 2520270000.0,
     "bid": 14235.0,
-    "ask": 14248.0,
+    "ask": 14246.0,
     "sepi": false,
     "alasan": "",
     "pulih": true
@@ -65,10 +65,10 @@
    "sepi": false,
    "liq": {
     "vol24": 1087150000.0,
-    "spread": 0.395257,
-    "depth5": 53860900.0,
+    "spread": 0.197824,
+    "depth5": 54010600.0,
     "bid": 505.0,
-    "ask": 507.0,
+    "ask": 506.0,
     "sepi": false,
     "alasan": "",
     "pulih": false
@@ -100,10 +100,10 @@
    "sepi": false,
    "liq": {
     "vol24": 3920760000.0,
-    "spread": 0.113042,
-    "depth5": 1488040000.0,
-    "bid": 1263420.0,
-    "ask": 1264850.0,
+    "spread": 0.100909,
+    "depth5": 1450580000.0,
+    "bid": 1263870.0,
+    "ask": 1265140.0,
     "sepi": false,
     "alasan": "",
     "pulih": true
@@ -135,10 +135,10 @@
    "sepi": false,
    "liq": {
     "vol24": 2006940000.0,
-    "spread": 0.197027,
-    "depth5": 2921910000.0,
-    "bid": 0.068958,
-    "ask": 0.069094,
+    "spread": 0.369391,
+    "depth5": 2924680000.0,
+    "bid": 0.068905,
+    "ask": 0.06916,
     "sepi": false,
     "alasan": "",
     "pulih": true
@@ -170,10 +170,10 @@
    "sepi": false,
    "liq": {
     "vol24": 4687880000.0,
-    "spread": 0.0715447,
-    "depth5": 1488380000.0,
+    "spread": 0.0975234,
+    "depth5": 1882890000.0,
     "bid": 1088440.0,
-    "ask": 1089220.0,
+    "ask": 1089500.0,
     "sepi": false,
     "alasan": "",
     "pulih": true
@@ -206,7 +206,7 @@
    "liq": {
     "vol24": 7813330000.0,
     "spread": 0.00350871,
-    "depth5": 2328870000.0,
+    "depth5": 3040670000.0,
     "bid": 28500000.0,
     "ask": 28501000.0,
     "sepi": false,
@@ -232,10 +232,10 @@
    "sepi": false,
    "liq": {
     "vol24": 624920000.0,
-    "spread": 0.0294884,
-    "depth5": 472265000.0,
-    "bid": 10172.0,
-    "ask": 10175.0,
+    "spread": 0.216301,
+    "depth5": 466663000.0,
+    "bid": 10160.0,
+    "ask": 10182.0,
     "sepi": false,
     "alasan": "",
     "pulih": true
