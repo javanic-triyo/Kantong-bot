@@ -2,11 +2,11 @@
  "mulai": "13/11/2026 09:09 WIB",
  "pair": {
   "EURUSD": {
-   "last_ts": 1798753500,
+   "last_ts": 1798754400,
    "R": 0.496,
    "lampu_now": "merah",
-   "chg24": -0.53,
-   "px": 1.0545185804367065,
+   "chg24": -0.64,
+   "px": 1.0539628267288208,
    "R_pip": 52,
    "asia": null,
    "breakout_tgl": "2026-12-31",
@@ -19,11 +19,11 @@
    "trend_plus_last_exit": 1798562700
   },
   "GBPUSD": {
-   "last_ts": 1798753500,
+   "last_ts": 1798754400,
    "R": 0.511,
    "lampu_now": "merah",
-   "chg24": -0.27,
-   "px": 1.2667046785354614,
+   "chg24": -0.21,
+   "px": 1.2677162885665894,
    "R_pip": 65,
    "asia": null,
    "breakout_tgl": "2026-12-31",
@@ -36,11 +36,11 @@
    "trend_plus_last_exit": 1797945300
   },
   "USDJPY": {
-   "last_ts": 1798753500,
+   "last_ts": 1798754400,
    "R": 0.497,
    "lampu_now": "hijau",
-   "chg24": 0.3,
-   "px": 162.94000244140625,
+   "chg24": 0.29,
+   "px": 162.75,
    "R_pip": 81,
    "asia": null,
    "trend_last_exit": 1797561000,
@@ -69,11 +69,11 @@
    "trend_plus_last_exit": 1797429600
   },
   "AUDUSD": {
-   "last_ts": 1798753500,
+   "last_ts": 1798754400,
    "R": 0.645,
    "lampu_now": "merah",
-   "chg24": -0.01,
-   "px": 0.6472911238670349,
+   "chg24": 0.01,
+   "px": 0.647794246673584,
    "R_pip": 42,
    "asia": null,
    "breakout_plus_hari": {
@@ -83,11 +83,11 @@
    "trend_plus_last_exit": 1798649100
   },
   "USDCAD": {
-   "last_ts": 1798753500,
+   "last_ts": 1798754400,
    "R": 0.473,
    "lampu_now": "hijau",
-   "chg24": 0.28,
-   "px": 1.4464000463485718,
+   "chg24": 0.29,
+   "px": 1.4462000131607056,
    "R_pip": 68,
    "asia": null,
    "breakout_plus_hari": {
@@ -111,11 +111,11 @@
    "trend_plus_last_exit": 1798732800
   },
   "NZDUSD": {
-   "last_ts": 1798753500,
+   "last_ts": 1798754400,
    "R": 0.65,
    "lampu_now": "merah",
-   "chg24": -0.52,
-   "px": 0.5321413278579712,
+   "chg24": -0.53,
+   "px": 0.5319432020187378,
    "R_pip": 35,
    "asia": null,
    "breakout_plus_hari": {
@@ -1396,13 +1396,13 @@
     "EURUSD": {
      "arah": "SELL",
      "harga": 1.0589854717254639,
-     "sl": 1.056706964895534,
+     "sl": 1.056484877989101,
      "tp": null,
      "lot": 0.03,
      "units": 3000.0,
      "waktu": "31/12 19:00",
      "ts": 1798718523,
-     "best": 1.0540828267288207,
+     "best": 1.0538607398223876,
      "sl_awal": 1.0616096098921772,
      "trail_on": true
     },
@@ -2569,7 +2569,7 @@
    "mulai": "16/12/2026 08:32 WIB"
   }
  },
- "terakhir_cek": "01/01/2027 05:02 WIB",
+ "terakhir_cek": "01/01/2027 05:17 WIB",
  "histori": [
   {
    "t": 1794535798,
@@ -11021,6 +11021,15 @@
    "manual": 997.81,
    "trailing": 1051.96,
    "trend_plus": 936.4,
+   "breakout_plus": 856.28
+  },
+  {
+   "t": 1798755423,
+   "trend": 1127.06,
+   "breakout": 1090.44,
+   "manual": 997.81,
+   "trailing": 1047.39,
+   "trend_plus": 930.34,
    "breakout_plus": 856.28
   }
  ]
