@@ -36,10 +36,10 @@
    "trend_plus_last_exit": 1797945300
   },
   "USDJPY": {
-   "last_ts": 1798813800,
+   "last_ts": 1798814700,
    "R": 0.497,
    "lampu_now": "hijau",
-   "chg24": 0.02,
+   "chg24": 0.03,
    "px": 162.5500030517578,
    "R_pip": 81,
    "asia": null,
@@ -125,7 +125,7 @@
    "trend_plus_last_exit": 1797933600
   }
  },
- "ringkasan_terakhir": "2026-12-31",
+ "ringkasan_terakhir": "2027-01-01",
  "kantong": {
   "trend": {
    "saldo": 1100.7130857672557,
@@ -2569,7 +2569,7 @@
    "mulai": "16/12/2026 08:32 WIB"
   }
  },
- "terakhir_cek": "01/01/2027 21:47 WIB",
+ "terakhir_cek": "01/01/2027 22:02 WIB",
  "histori": [
   {
    "t": 1794535798,
