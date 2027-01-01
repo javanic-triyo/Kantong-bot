@@ -2,35 +2,35 @@
  "mulai": "13/11/2026 09:09 WIB",
  "pair": {
   "EURUSD": {
-   "last_ts": 1798776900,
+   "last_ts": 1798840800,
    "R": 0.496,
    "lampu_now": "merah",
-   "chg24": -0.45,
-   "px": 1.0551862716674805,
+   "chg24": -0.53,
+   "px": 1.0544073581695557,
    "R_pip": 52,
    "asia": null,
    "breakout_tgl": "2026-12-31",
    "trend_last_exit": 1797418800,
    "trailing_last_exit": 1798124400,
    "breakout_plus_hari": {
-    "tgl": "2027-01-01",
+    "tgl": "2027-01-02",
     "n": 0
    },
    "trend_plus_last_exit": 1798562700
   },
   "GBPUSD": {
-   "last_ts": 1798777800,
+   "last_ts": 1798840800,
    "R": 0.511,
    "lampu_now": "merah",
-   "chg24": -0.26,
-   "px": 1.266688585281372,
+   "chg24": -0.18,
+   "px": 1.2677003145217896,
    "R_pip": 65,
    "asia": null,
    "breakout_tgl": "2026-12-31",
    "trend_last_exit": 1798616700,
    "trailing_last_exit": 1798645500,
    "breakout_plus_hari": {
-    "tgl": "2027-01-01",
+    "tgl": "2027-01-02",
     "n": 0
    },
    "trend_plus_last_exit": 1797945300
@@ -69,10 +69,10 @@
    "trend_plus_last_exit": 1797429600
   },
   "AUDUSD": {
-   "last_ts": 1798839900,
+   "last_ts": 1798840800,
    "R": 0.645,
    "lampu_now": "merah",
-   "chg24": -0.15,
+   "chg24": -0.28,
    "px": 0.6477522850036621,
    "R_pip": 42,
    "asia": null,
@@ -83,10 +83,10 @@
    "trend_plus_last_exit": 1798649100
   },
   "USDCAD": {
-   "last_ts": 1798837200,
+   "last_ts": 1798840800,
    "R": 0.473,
    "lampu_now": "hijau",
-   "chg24": 0.35,
+   "chg24": 0.33,
    "px": 1.4464000463485718,
    "R_pip": 68,
    "asia": null,
@@ -111,10 +111,10 @@
    "trend_plus_last_exit": 1798732800
   },
   "NZDUSD": {
-   "last_ts": 1798838100,
+   "last_ts": 1798840800,
    "R": 0.65,
    "lampu_now": "merah",
-   "chg24": -0.44,
+   "chg24": -0.38,
    "px": 0.5318865776062012,
    "R_pip": 35,
    "asia": null,
@@ -2569,7 +2569,7 @@
    "mulai": "16/12/2026 08:32 WIB"
   }
  },
- "terakhir_cek": "02/01/2027 05:02 WIB",
+ "terakhir_cek": "02/01/2027 05:17 WIB",
  "histori": [
   {
    "t": 1794535798,
@@ -11237,6 +11237,15 @@
    "manual": 997.81,
    "trailing": 1038.8,
    "trend_plus": 929.13,
+   "breakout_plus": 856.28
+  },
+  {
+   "t": 1798841822,
+   "trend": 1120.37,
+   "breakout": 1090.44,
+   "manual": 997.81,
+   "trailing": 1041.14,
+   "trend_plus": 927.11,
    "breakout_plus": 856.28
   }
  ]
