@@ -5,7 +5,7 @@
    "last_ts": 1798772400,
    "R": 0.496,
    "lampu_now": "merah",
-   "chg24": -0.5,
+   "chg24": -0.47,
    "px": 1.0551862716674805,
    "R_pip": 52,
    "asia": null,
@@ -22,7 +22,7 @@
    "last_ts": 1798772400,
    "R": 0.511,
    "lampu_now": "merah",
-   "chg24": -0.3,
+   "chg24": -0.32,
    "px": 1.266688585281372,
    "R_pip": 65,
    "asia": null,
@@ -53,7 +53,7 @@
    "trend_plus_last_exit": 1798605900
   },
   "USDIDR": {
-   "last_ts": 1798731900,
+   "last_ts": 1798758900,
    "R": 0.536,
    "lampu_now": "hijau",
    "chg24": 0.78,
@@ -63,7 +63,7 @@
    "trend_last_exit": 1796803200,
    "trailing_last_exit": 1796803200,
    "breakout_plus_hari": {
-    "tgl": "2026-12-31",
+    "tgl": "2027-01-01",
     "n": 0
    },
    "trend_plus_last_exit": 1797429600
@@ -72,7 +72,7 @@
    "last_ts": 1798772400,
    "R": 0.645,
    "lampu_now": "merah",
-   "chg24": -0.06,
+   "chg24": -0.04,
    "px": 0.6472492218017578,
    "R_pip": 42,
    "asia": null,
@@ -86,8 +86,8 @@
    "last_ts": 1798772400,
    "R": 0.473,
    "lampu_now": "hijau",
-   "chg24": 0.29,
-   "px": 1.4464000463485718,
+   "chg24": 0.28,
+   "px": 1.4466300010681152,
    "R_pip": 68,
    "asia": null,
    "breakout_plus_hari": {
@@ -100,8 +100,8 @@
    "last_ts": 1798772400,
    "R": 0.664,
    "lampu_now": "hijau",
-   "chg24": 0.83,
-   "px": 0.8743399977684021,
+   "chg24": 0.69,
+   "px": 0.8739500045776367,
    "R_pip": 58,
    "asia": null,
    "breakout_plus_hari": {
@@ -114,7 +114,7 @@
    "last_ts": 1798772400,
    "R": 0.65,
    "lampu_now": "merah",
-   "chg24": -0.55,
+   "chg24": -0.3,
    "px": 0.5321130156517029,
    "R_pip": 35,
    "asia": null,
