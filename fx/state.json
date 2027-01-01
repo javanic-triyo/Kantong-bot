@@ -36,10 +36,10 @@
    "trend_plus_last_exit": 1797945300
   },
   "USDJPY": {
-   "last_ts": 1798835400,
+   "last_ts": 1798836300,
    "R": 0.497,
    "lampu_now": "hijau",
-   "chg24": -0.08,
+   "chg24": -0.11,
    "px": 162.5500030517578,
    "R_pip": 81,
    "asia": null,
@@ -69,7 +69,7 @@
    "trend_plus_last_exit": 1797429600
   },
   "AUDUSD": {
-   "last_ts": 1798834500,
+   "last_ts": 1798836300,
    "R": 0.645,
    "lampu_now": "merah",
    "chg24": -0.06,
@@ -2569,7 +2569,7 @@
    "mulai": "16/12/2026 08:32 WIB"
   }
  },
- "terakhir_cek": "02/01/2027 03:47 WIB",
+ "terakhir_cek": "02/01/2027 04:02 WIB",
  "histori": [
   {
    "t": 1794535798,
