@@ -36,10 +36,10 @@
    "trend_plus_last_exit": 1797945300
   },
   "USDJPY": {
-   "last_ts": 1798791300,
+   "last_ts": 1798792200,
    "R": 0.497,
    "lampu_now": "hijau",
-   "chg24": 0.12,
+   "chg24": 0.13,
    "px": 162.5500030517578,
    "R_pip": 81,
    "asia": null,
@@ -53,10 +53,10 @@
    "trend_plus_last_exit": 1798605900
   },
   "USDIDR": {
-   "last_ts": 1798791300,
+   "last_ts": 1798792200,
    "R": 0.536,
    "lampu_now": "hijau",
-   "chg24": 0.39,
+   "chg24": -0.17,
    "px": 18418.0,
    "R_pip": 99,
    "asia": null,
@@ -2569,7 +2569,7 @@
    "mulai": "16/12/2026 08:32 WIB"
   }
  },
- "terakhir_cek": "01/01/2027 15:32 WIB",
+ "terakhir_cek": "01/01/2027 15:47 WIB",
  "histori": [
   {
    "t": 1794535798,
