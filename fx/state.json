@@ -36,7 +36,7 @@
    "trend_plus_last_exit": 1797945300
   },
   "USDJPY": {
-   "last_ts": 1798821000,
+   "last_ts": 1798821900,
    "R": 0.497,
    "lampu_now": "hijau",
    "chg24": 0.01,
@@ -47,7 +47,7 @@
    "breakout_tgl": "2026-12-31",
    "trailing_last_exit": 1797561000,
    "breakout_plus_hari": {
-    "tgl": "2027-01-01",
+    "tgl": "2027-01-02",
     "n": 0
    },
    "trend_plus_last_exit": 1798605900
@@ -2569,7 +2569,7 @@
    "mulai": "16/12/2026 08:32 WIB"
   }
  },
- "terakhir_cek": "01/01/2027 23:47 WIB",
+ "terakhir_cek": "02/01/2027 00:02 WIB",
  "histori": [
   {
    "t": 1794535798,
