@@ -19,10 +19,10 @@
    "trend_plus_last_exit": 1798562700
   },
   "GBPUSD": {
-   "last_ts": 1798773300,
+   "last_ts": 1798774200,
    "R": 0.511,
    "lampu_now": "merah",
-   "chg24": -0.3,
+   "chg24": -0.27,
    "px": 1.266688585281372,
    "R_pip": 65,
    "asia": null,
@@ -36,10 +36,10 @@
    "trend_plus_last_exit": 1797945300
   },
   "USDJPY": {
-   "last_ts": 1798772400,
+   "last_ts": 1798773300,
    "R": 0.497,
    "lampu_now": "hijau",
-   "chg24": 0.34,
+   "chg24": 0.31,
    "px": 162.86399841308594,
    "R_pip": 81,
    "asia": null,
@@ -53,11 +53,11 @@
    "trend_plus_last_exit": 1798605900
   },
   "USDIDR": {
-   "last_ts": 1798758900,
+   "last_ts": 1798774200,
    "R": 0.536,
    "lampu_now": "hijau",
-   "chg24": 0.78,
-   "px": 18491.0,
+   "chg24": 0.39,
+   "px": 18418.0,
    "R_pip": 99,
    "asia": null,
    "trend_last_exit": 1796803200,
@@ -69,10 +69,10 @@
    "trend_plus_last_exit": 1797429600
   },
   "AUDUSD": {
-   "last_ts": 1798773300,
+   "last_ts": 1798774200,
    "R": 0.645,
    "lampu_now": "merah",
-   "chg24": -0.08,
+   "chg24": -0.1,
    "px": 0.6472492218017578,
    "R_pip": 42,
    "asia": null,
@@ -83,7 +83,7 @@
    "trend_plus_last_exit": 1798649100
   },
   "USDCAD": {
-   "last_ts": 1798772400,
+   "last_ts": 1798773300,
    "R": 0.473,
    "lampu_now": "hijau",
    "chg24": 0.28,
@@ -97,7 +97,7 @@
    "trend_plus_last_exit": 1798549200
   },
   "USDCHF": {
-   "last_ts": 1798772400,
+   "last_ts": 1798773300,
    "R": 0.664,
    "lampu_now": "hijau",
    "chg24": 0.83,
@@ -111,10 +111,10 @@
    "trend_plus_last_exit": 1798732800
   },
   "NZDUSD": {
-   "last_ts": 1798773300,
+   "last_ts": 1798774200,
    "R": 0.65,
    "lampu_now": "merah",
-   "chg24": -0.35,
+   "chg24": -0.44,
    "px": 0.5321130156517029,
    "R_pip": 35,
    "asia": null,
@@ -2569,7 +2569,7 @@
    "mulai": "16/12/2026 08:32 WIB"
   }
  },
- "terakhir_cek": "01/01/2027 10:32 WIB",
+ "terakhir_cek": "01/01/2027 10:47 WIB",
  "histori": [
   {
    "t": 1794535798,
